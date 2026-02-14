@@ -1,0 +1,7 @@
+./main.go
+./FileOps.go
+./Message.go
+./Presence.go
+./Utility.go
+./PostOffice.go
+./fileops_test.go

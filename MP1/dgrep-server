@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# fast fail
+set -euo pipefail
+PORT="${PORT:-8888}"
+
+echo "[*] Stopping any process on TCP:$PORT ..."
+if command -v fuser >/dev/null 2>&1; then
+  # graceful then force
+  fuser -k -TERM "${PORT}/tcp" || true
+  sleep 0.5
+  fuser "${PORT}/tcp" >/dev/null 2>&1 && fuser -k -KILL "${PORT}/tcp" || true
+else
+  echo "fuser command failed"
+fi
+
+# wait a moment for the port to clear
+for i in {1..50}; do
+  ss -lnt "( sport = :$PORT )" | awk 'NR>1' | grep -q . || break
+  sleep 0.1
+done
+
+echo "[*] Launching server ..."
+# starts the server with the current directory being gxx
+go run cmd/server/server.go

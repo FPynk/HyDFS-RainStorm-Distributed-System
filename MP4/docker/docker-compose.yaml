@@ -1,0 +1,23 @@
+services:
+  mp4-node:
+    hostname: fa25-cs425-8801.cs.illinois.edu
+    container_name: mp4-node-1
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        GO_VERSION: ${GO_VERSION:-1.25}
+    image: cs425-mp4:dev
+    tty: true
+    stdin_open: true
+    working_dir: /workspace
+    volumes:
+      - type: bind
+        source: ..
+        target: /workspace
+    ports:
+      - "${MP4_TCP_PORT:-8889}:8889/tcp"
+      - "${MP4_UDP_PORT:-8888}:8888/udp"
+    environment:
+      - VM_ID=${VM_ID:-1}
+      - HYDFS_DEBUG=${HYDFS_DEBUG:-false}

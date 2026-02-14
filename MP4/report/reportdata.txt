@@ -1,0 +1,980 @@
+======== SPARK EXPERIMENTS START Sun Dec  7 01:50:20 AM CST 2025 ========
+
+This was filter for FOO
+  spark-submit --master "$MASTER_URL" \
+    spark_script/spark_filter_count.py \
+    --input datasets/dataset1.csv \
+    --pattern "FOO" \
+    --column 5 \
+    --parallelism 3 \
+    --output "/tmp/app1_run${run}_out" \
+    2>&1 | tee -a "$LOG_FILE"
+===== APP1 (Filter+Count) RUN 1 @ Sun Dec  7 01:50:32 AM CST 2025 =====
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+25/12/07 01:50:36 INFO SparkContext: Running Spark version 4.0.1
+25/12/07 01:50:36 INFO SparkContext: OS info Linux, 5.14.0-611.11.1.el9_7.x86_64, amd64
+25/12/07 01:50:36 INFO SparkContext: Java version 17.0.17
+25/12/07 01:50:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+25/12/07 01:50:36 INFO ResourceUtils: ==============================================================
+25/12/07 01:50:36 INFO ResourceUtils: No custom resources configured for spark.driver.
+25/12/07 01:50:36 INFO ResourceUtils: ==============================================================
+25/12/07 01:50:36 INFO SparkContext: Submitted application: MP4-App1-FilterCount
+25/12/07 01:50:36 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+25/12/07 01:50:36 INFO ResourceProfile: Limiting resource is cpu
+25/12/07 01:50:36 INFO ResourceProfileManager: Added ResourceProfile id: 0
+25/12/07 01:50:36 INFO SecurityManager: Changing view acls to: acloh2
+25/12/07 01:50:36 INFO SecurityManager: Changing modify acls to: acloh2
+25/12/07 01:50:36 INFO SecurityManager: Changing view acls groups to: acloh2
+25/12/07 01:50:36 INFO SecurityManager: Changing modify acls groups to: acloh2
+25/12/07 01:50:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: acloh2 groups with view permissions: EMPTY; users with modify permissions: acloh2; groups with modify permissions: EMPTY; RPC SSL disabled
+25/12/07 01:50:37 INFO Utils: Successfully started service 'sparkDriver' on port 39219.
+25/12/07 01:50:37 INFO SparkEnv: Registering MapOutputTracker
+25/12/07 01:50:37 INFO SparkEnv: Registering BlockManagerMaster
+25/12/07 01:50:37 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+25/12/07 01:50:37 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+25/12/07 01:50:37 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+25/12/07 01:50:37 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d27d685d-9f32-4caa-a6f7-6aeb9d06f856
+25/12/07 01:50:37 INFO SparkEnv: Registering OutputCommitCoordinator
+25/12/07 01:50:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+25/12/07 01:50:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+25/12/07 01:50:37 INFO SecurityManager: Changing view acls to: acloh2
+25/12/07 01:50:37 INFO SecurityManager: Changing modify acls to: acloh2
+25/12/07 01:50:37 INFO SecurityManager: Changing view acls groups to: acloh2
+25/12/07 01:50:37 INFO SecurityManager: Changing modify acls groups to: acloh2
+25/12/07 01:50:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: acloh2 groups with view permissions: EMPTY; users with modify permissions: acloh2; groups with modify permissions: EMPTY; RPC SSL disabled
+25/12/07 01:50:37 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://fa25-cs425-8801.cs.illinois.edu:7077...
+25/12/07 01:50:37 INFO TransportClientFactory: Successfully created connection to fa25-cs425-8801.cs.illinois.edu/172.22.155.36:7077 after 38 ms (0 ms spent in bootstraps)
+25/12/07 01:50:37 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20251207015037-0002
+25/12/07 01:50:37 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/0 on worker-20251206233021-172.22.95.224-41641 (172.22.95.224:41641) with 2 core(s)
+25/12/07 01:50:37 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/0 on hostPort 172.22.95.224:41641 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:37 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/1 on worker-20251206233021-172.22.95.223-42749 (172.22.95.223:42749) with 2 core(s)
+25/12/07 01:50:37 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/1 on hostPort 172.22.95.223:42749 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/2 on worker-20251206233021-172.22.95.222-33189 (172.22.95.222:33189) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/2 on hostPort 172.22.95.222:33189 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/3 on worker-20251206233021-172.22.159.38-44175 (172.22.159.38:44175) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/3 on hostPort 172.22.159.38:44175 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/4 on worker-20251206233021-172.22.159.37-38435 (172.22.159.37:38435) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/4 on hostPort 172.22.159.37:38435 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/5 on worker-20251206233021-172.22.159.36-36213 (172.22.159.36:36213) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/5 on hostPort 172.22.159.36:36213 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/6 on worker-20251206233021-172.22.155.39-33341 (172.22.155.39:33341) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/6 on hostPort 172.22.155.39:33341 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/7 on worker-20251206233021-172.22.155.38-34075 (172.22.155.38:34075) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/7 on hostPort 172.22.155.38:34075 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33091.
+25/12/07 01:50:38 INFO NettyBlockTransferService: Server created on fa25-cs425-8801.cs.illinois.edu:33091
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015037-0002/8 on worker-20251206233021-172.22.155.37-42287 (172.22.155.37:42287) with 2 core(s)
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015037-0002/8 on hostPort 172.22.155.37:42287 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:50:38 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+25/12/07 01:50:38 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 33091, None)
+25/12/07 01:50:38 INFO BlockManagerMasterEndpoint: Registering block manager fa25-cs425-8801.cs.illinois.edu:33091 with 434.4 MiB RAM, BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 33091, None)
+25/12/07 01:50:38 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 33091, None)
+25/12/07 01:50:38 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 33091, None)
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/1 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/0 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/4 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/3 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/2 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/5 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/8 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/6 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015037-0002/7 is now RUNNING
+25/12/07 01:50:38 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.38:49832) with ID 7, ResourceProfileId 0
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.224:37716) with ID 0, ResourceProfileId 0
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.222:59248) with ID 2, ResourceProfileId 0
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.36:33200) with ID 5, ResourceProfileId 0
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.223:51930) with ID 1, ResourceProfileId 0
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.224:36049 with 434.4 MiB RAM, BlockManagerId(0, 172.22.95.224, 36049, None)
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.38:43747 with 434.4 MiB RAM, BlockManagerId(7, 172.22.155.38, 43747, None)
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.222:39587 with 434.4 MiB RAM, BlockManagerId(2, 172.22.95.222, 39587, None)
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.37:46858) with ID 8, ResourceProfileId 0
+25/12/07 01:50:41 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+25/12/07 01:50:41 INFO SharedState: Warehouse path is 'file:/opt/gxx/cs425-g88-mp4/spark-warehouse'.
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.38:33556) with ID 3, ResourceProfileId 0
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.39:46996) with ID 6, ResourceProfileId 0
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.36:45997 with 434.4 MiB RAM, BlockManagerId(5, 172.22.159.36, 45997, None)
+25/12/07 01:50:41 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.37:35232) with ID 4, ResourceProfileId 0
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.223:34491 with 434.4 MiB RAM, BlockManagerId(1, 172.22.95.223, 34491, None)
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.37:44323 with 434.4 MiB RAM, BlockManagerId(8, 172.22.155.37, 44323, None)
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.39:38035 with 434.4 MiB RAM, BlockManagerId(6, 172.22.155.39, 38035, None)
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.38:33343 with 434.4 MiB RAM, BlockManagerId(3, 172.22.159.38, 33343, None)
+25/12/07 01:50:41 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.37:43617 with 434.4 MiB RAM, BlockManagerId(4, 172.22.159.37, 43617, None)
+25/12/07 01:50:42 INFO InMemoryFileIndex: It took 50 ms to list leaf files for 1 paths.
+25/12/07 01:50:43 INFO InMemoryFileIndex: It took 2 ms to list leaf files for 1 paths.
+25/12/07 01:50:43 INFO FileSourceStrategy: Pushed Filters: 
+25/12/07 01:50:43 INFO FileSourceStrategy: Post-Scan Filters: Set((length(trim(value#0, None)) > 0))
+25/12/07 01:50:44 INFO CodeGenerator: Code generated in 322.866583 ms
+25/12/07 01:50:44 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+25/12/07 01:50:44 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 214.4 KiB, free 434.2 MiB)
+25/12/07 01:50:44 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 434.2 MiB)
+25/12/07 01:50:44 INFO SparkContext: Created broadcast 0 from csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:50:44 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:50:44 INFO SparkContext: Starting job: csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:50:44 INFO DAGScheduler: Got job 0 (csv at NativeMethodAccessorImpl.java:0) with 1 output partitions
+25/12/07 01:50:44 INFO DAGScheduler: Final stage: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0)
+25/12/07 01:50:44 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:50:45 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:45 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+25/12/07 01:50:45 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 14.3 KiB, free 434.1 MiB)
+25/12/07 01:50:45 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.8 KiB, free 434.1 MiB)
+25/12/07 01:50:45 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:45 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:50:45 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+25/12/07 01:50:45 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.22.95.223,executor 1, partition 0, PROCESS_LOCAL, 10249 bytes) 
+25/12/07 01:50:46 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1699 ms on 172.22.95.223 (executor 1) (1/1)
+25/12/07 01:50:46 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+25/12/07 01:50:46 INFO DAGScheduler: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0) finished in 1891 ms
+25/12/07 01:50:46 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:50:46 INFO TaskSchedulerImpl: Canceling stage 0
+25/12/07 01:50:46 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+25/12/07 01:50:46 INFO DAGScheduler: Job 0 finished: csv at NativeMethodAccessorImpl.java:0, took 2019.30275 ms
+25/12/07 01:50:47 INFO CodeGenerator: Code generated in 30.936299 ms
+25/12/07 01:50:47 INFO FileSourceStrategy: Pushed Filters: 
+25/12/07 01:50:47 INFO FileSourceStrategy: Post-Scan Filters: Set()
+25/12/07 01:50:47 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 214.4 KiB, free 433.9 MiB)
+25/12/07 01:50:47 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 433.9 MiB)
+25/12/07 01:50:47 INFO SparkContext: Created broadcast 2 from csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:50:47 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:50:47 INFO FileSourceStrategy: Pushed Filters: Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(StringContains(_c0,FOO),StringContains(_c1,FOO)),StringContains(_c2,FOO)),StringContains(_c3,FOO)),StringContains(_c4,FOO)),StringContains(_c5,FOO)),StringContains(_c6,FOO)),StringContains(_c7,FOO)),StringContains(_c8,FOO)),StringContains(_c9,FOO)),StringContains(_c10,FOO)),StringContains(_c11,FOO)),StringContains(_c12,FOO)),StringContains(_c13,FOO)),StringContains(_c14,FOO)),StringContains(_c15,FOO)),StringContains(_c16,FOO)),StringContains(_c17,FOO)),StringContains(_c18,FOO)),StringContains(_c19,FOO)),StringContains(_c20,FOO)),StringContains(_c21,FOO))
+25/12/07 01:50:47 INFO FileSourceStrategy: Post-Scan Filters: Set((((((((((((((((((((((Contains(_c0#17, FOO) OR Contains(_c1#18, FOO)) OR Contains(_c2#19, FOO)) OR Contains(_c3#20, FOO)) OR Contains(_c4#21, FOO)) OR Contains(_c5#22, FOO)) OR Contains(_c6#23, FOO)) OR Contains(_c7#24, FOO)) OR Contains(_c8#25, FOO)) OR Contains(_c9#26, FOO)) OR Contains(_c10#27, FOO)) OR Contains(_c11#28, FOO)) OR Contains(_c12#29, FOO)) OR Contains(_c13#30, FOO)) OR Contains(_c14#31, FOO)) OR Contains(_c15#32, FOO)) OR Contains(_c16#33, FOO)) OR Contains(_c17#34, FOO)) OR Contains(_c18#35, FOO)) OR Contains(_c19#36, FOO)) OR Contains(_c20#37, FOO)) OR Contains(_c21#38, FOO)))
+25/12/07 01:50:48 INFO CodeGenerator: Code generated in 112.902925 ms
+25/12/07 01:50:48 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 214.4 KiB, free 433.7 MiB)
+25/12/07 01:50:48 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 433.7 MiB)
+25/12/07 01:50:48 INFO SparkContext: Created broadcast 3 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:50:48 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:50:48 INFO DAGScheduler: Registering RDD 14 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 0
+25/12/07 01:50:48 INFO DAGScheduler: Got map stage job 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:50:48 INFO DAGScheduler: Final stage: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:50:48 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:50:48 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:48 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:50:48 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 37.6 KiB, free 433.9 MiB)
+25/12/07 01:50:48 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 14.2 KiB, free 433.9 MiB)
+25/12/07 01:50:48 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:48 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:50:48 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+25/12/07 01:50:48 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (172.22.159.38,executor 3, partition 0, PROCESS_LOCAL, 10238 bytes) 
+25/12/07 01:50:50 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 2424 ms on 172.22.159.38 (executor 3) (1/1)
+25/12/07 01:50:50 INFO DAGScheduler: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 2488 ms
+25/12/07 01:50:50 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:50:50 INFO DAGScheduler: running: HashSet()
+25/12/07 01:50:50 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
+25/12/07 01:50:50 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:50:50 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:50:50 INFO CodeGenerator: Code generated in 18.052063 ms
+25/12/07 01:50:50 INFO DAGScheduler: Registering RDD 17 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 1
+25/12/07 01:50:50 INFO DAGScheduler: Got map stage job 2 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 3 output partitions
+25/12/07 01:50:50 INFO DAGScheduler: Final stage: ShuffleMapStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:50:50 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+25/12/07 01:50:50 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:50 INFO DAGScheduler: Submitting ShuffleMapStage 3 (MapPartitionsRDD[17] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:50:50 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 14.6 KiB, free 434.1 MiB)
+25/12/07 01:50:50 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 7.2 KiB, free 434.1 MiB)
+25/12/07 01:50:50 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:50 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 3 (MapPartitionsRDD[17] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2))
+25/12/07 01:50:50 INFO TaskSchedulerImpl: Adding task set 3.0 with 3 tasks resource profile 0
+25/12/07 01:50:50 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 2) (172.22.159.38,executor 3, partition 0, NODE_LOCAL, 9624 bytes) 
+25/12/07 01:50:50 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 3) (172.22.155.39,executor 6, partition 1, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:50:50 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 4) (172.22.155.37,executor 8, partition 2, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:50:51 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.159.38:33556
+25/12/07 01:50:51 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 2) in 304 ms on 172.22.159.38 (executor 3) (1/3)
+25/12/07 01:50:51 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.155.37:46858
+25/12/07 01:50:51 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.155.39:46996
+25/12/07 01:50:52 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 3) in 1292 ms on 172.22.155.39 (executor 6) (2/3)
+25/12/07 01:50:52 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 4) in 1379 ms on 172.22.155.37 (executor 8) (3/3)
+25/12/07 01:50:52 INFO DAGScheduler: ShuffleMapStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 1430 ms
+25/12/07 01:50:52 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:50:52 INFO DAGScheduler: running: HashSet()
+25/12/07 01:50:52 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:50:52 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:50:52 INFO TaskSchedulerImpl: Removed TaskSet 3.0 whose tasks have all completed, from pool 
+25/12/07 01:50:52 INFO CodeGenerator: Code generated in 19.903504 ms
+25/12/07 01:50:52 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:50:52 INFO DAGScheduler: Got job 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:50:52 INFO DAGScheduler: Final stage: ResultStage 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:50:52 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 5)
+25/12/07 01:50:52 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:52 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:50:52 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 13.6 KiB, free 434.1 MiB)
+25/12/07 01:50:52 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 6.5 KiB, free 434.1 MiB)
+25/12/07 01:50:52 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:52 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 6 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:50:52 INFO TaskSchedulerImpl: Adding task set 6.0 with 1 tasks resource profile 0
+25/12/07 01:50:52 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 5) (172.22.155.37,executor 8, partition 0, NODE_LOCAL, 9635 bytes) 
+25/12/07 01:50:52 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.22.155.37:46858
+25/12/07 01:50:52 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 5) in 177 ms on 172.22.155.37 (executor 8) (1/1)
+25/12/07 01:50:52 INFO TaskSchedulerImpl: Removed TaskSet 6.0 whose tasks have all completed, from pool 
+25/12/07 01:50:52 INFO DAGScheduler: ResultStage 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 219 ms
+25/12/07 01:50:52 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:50:52 INFO TaskSchedulerImpl: Canceling stage 6
+25/12/07 01:50:52 INFO TaskSchedulerImpl: Killing all running tasks in stage 6: Stage finished
+25/12/07 01:50:52 INFO DAGScheduler: Job 3 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 227.397741 ms
+rows_out: 1
+duration_sec: 5.001767
+throughput_tuples_per_sec: 0.199929
+25/12/07 01:50:52 INFO FileSourceStrategy: Pushed Filters: Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(StringContains(_c0,FOO),StringContains(_c1,FOO)),StringContains(_c2,FOO)),StringContains(_c3,FOO)),StringContains(_c4,FOO)),StringContains(_c5,FOO)),StringContains(_c6,FOO)),StringContains(_c7,FOO)),StringContains(_c8,FOO)),StringContains(_c9,FOO)),StringContains(_c10,FOO)),StringContains(_c11,FOO)),StringContains(_c12,FOO)),StringContains(_c13,FOO)),StringContains(_c14,FOO)),StringContains(_c15,FOO)),StringContains(_c16,FOO)),StringContains(_c17,FOO)),StringContains(_c18,FOO)),StringContains(_c19,FOO)),StringContains(_c20,FOO)),StringContains(_c21,FOO))
+25/12/07 01:50:52 INFO FileSourceStrategy: Post-Scan Filters: Set((((((((((((((((((((((Contains(_c0#17, FOO) OR Contains(_c1#18, FOO)) OR Contains(_c2#19, FOO)) OR Contains(_c3#20, FOO)) OR Contains(_c4#21, FOO)) OR Contains(_c5#22, FOO)) OR Contains(_c6#23, FOO)) OR Contains(_c7#24, FOO)) OR Contains(_c8#25, FOO)) OR Contains(_c9#26, FOO)) OR Contains(_c10#27, FOO)) OR Contains(_c11#28, FOO)) OR Contains(_c12#29, FOO)) OR Contains(_c13#30, FOO)) OR Contains(_c14#31, FOO)) OR Contains(_c15#32, FOO)) OR Contains(_c16#33, FOO)) OR Contains(_c17#34, FOO)) OR Contains(_c18#35, FOO)) OR Contains(_c19#36, FOO)) OR Contains(_c20#37, FOO)) OR Contains(_c21#38, FOO)))
+25/12/07 01:50:52 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 214.4 KiB, free 433.9 MiB)
+25/12/07 01:50:52 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 433.9 MiB)
+25/12/07 01:50:52 INFO SparkContext: Created broadcast 7 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:50:52 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:50:52 INFO DAGScheduler: Registering RDD 25 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 2
+25/12/07 01:50:52 INFO DAGScheduler: Got map stage job 4 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:50:52 INFO DAGScheduler: Final stage: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:50:52 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:50:52 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:52 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[25] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:50:52 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 37.6 KiB, free 434.1 MiB)
+25/12/07 01:50:53 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 14.3 KiB, free 434.1 MiB)
+25/12/07 01:50:53 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:53 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[25] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:50:53 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+25/12/07 01:50:53 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 6) (172.22.95.224,executor 0, partition 0, PROCESS_LOCAL, 10238 bytes) 
+25/12/07 01:50:55 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 6) in 2512 ms on 172.22.95.224 (executor 0) (1/1)
+25/12/07 01:50:55 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
+25/12/07 01:50:55 INFO DAGScheduler: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 2571 ms
+25/12/07 01:50:55 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:50:55 INFO DAGScheduler: running: HashSet()
+25/12/07 01:50:55 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:50:55 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:50:55 INFO CodeGenerator: Code generated in 90.523283 ms
+25/12/07 01:50:55 INFO DAGScheduler: Registering RDD 28 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 3
+25/12/07 01:50:55 INFO DAGScheduler: Got map stage job 5 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 3 output partitions
+25/12/07 01:50:55 INFO DAGScheduler: Final stage: ShuffleMapStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:50:55 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 8)
+25/12/07 01:50:55 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:55 INFO DAGScheduler: Submitting ShuffleMapStage 9 (MapPartitionsRDD[28] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:50:55 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 59.5 KiB, free 434.0 MiB)
+25/12/07 01:50:55 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 23.0 KiB, free 434.0 MiB)
+25/12/07 01:50:55 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:55 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 9 (MapPartitionsRDD[28] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2))
+25/12/07 01:50:55 INFO TaskSchedulerImpl: Adding task set 9.0 with 3 tasks resource profile 0
+25/12/07 01:50:55 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 7) (172.22.95.224,executor 0, partition 0, NODE_LOCAL, 9624 bytes) 
+25/12/07 01:50:55 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 8) (172.22.159.37,executor 4, partition 1, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:50:55 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 9) (172.22.95.223,executor 1, partition 2, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:50:56 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.95.224:37716
+25/12/07 01:50:56 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.95.223:51930
+25/12/07 01:50:56 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 7) in 575 ms on 172.22.95.224 (executor 0) (1/3)
+25/12/07 01:50:56 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 9) in 699 ms on 172.22.95.223 (executor 1) (2/3)
+25/12/07 01:50:56 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.159.37:35232
+25/12/07 01:50:57 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 8) in 1910 ms on 172.22.159.37 (executor 4) (3/3)
+25/12/07 01:50:57 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
+25/12/07 01:50:57 INFO DAGScheduler: ShuffleMapStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 1942 ms
+25/12/07 01:50:57 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:50:57 INFO DAGScheduler: running: HashSet()
+25/12/07 01:50:57 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:50:57 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:50:57 INFO ShufflePartitionsUtil: For shuffle(3, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+25/12/07 01:50:57 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+25/12/07 01:50:57 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+25/12/07 01:50:57 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+25/12/07 01:50:57 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+25/12/07 01:50:57 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+25/12/07 01:50:57 INFO CodeGenerator: Code generated in 16.470227 ms
+25/12/07 01:50:57 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:50:57 INFO DAGScheduler: Got job 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:50:57 INFO DAGScheduler: Final stage: ResultStage 12 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:50:57 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 11)
+25/12/07 01:50:57 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:50:57 INFO DAGScheduler: Submitting ResultStage 12 (MapPartitionsRDD[32] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:50:57 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 283.5 KiB, free 433.8 MiB)
+25/12/07 01:50:57 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 101.4 KiB, free 433.8 MiB)
+25/12/07 01:50:58 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:50:58 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 12 (MapPartitionsRDD[32] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:50:58 INFO TaskSchedulerImpl: Adding task set 12.0 with 1 tasks resource profile 0
+25/12/07 01:50:58 INFO TaskSetManager: Starting task 0.0 in stage 12.0 (TID 10) (172.22.95.224,executor 0, partition 0, NODE_LOCAL, 9982 bytes) 
+25/12/07 01:50:58 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 172.22.95.224:37716
+25/12/07 01:50:58 INFO TaskSetManager: Finished task 0.0 in stage 12.0 (TID 10) in 408 ms on 172.22.95.224 (executor 0) (1/1)
+25/12/07 01:50:58 INFO DAGScheduler: ResultStage 12 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 487 ms
+25/12/07 01:50:58 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:50:58 INFO TaskSchedulerImpl: Removed TaskSet 12.0 whose tasks have all completed, from pool 
+25/12/07 01:50:58 INFO TaskSchedulerImpl: Canceling stage 12
+25/12/07 01:50:58 INFO TaskSchedulerImpl: Killing all running tasks in stage 12: Stage finished
+25/12/07 01:50:58 INFO DAGScheduler: Job 6 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 494.515108 ms
+25/12/07 01:50:58 INFO FileFormatWriter: Start to commit write Job 06276ed0-ecb2-4321-8894-7205f081f930.
+25/12/07 01:50:58 INFO FileFormatWriter: Write Job 06276ed0-ecb2-4321-8894-7205f081f930 committed. Elapsed time: 51 ms.
+25/12/07 01:50:58 INFO FileFormatWriter: Finished processing stats for write job 06276ed0-ecb2-4321-8894-7205f081f930.
+overall_duration_sec: 22.295122
+25/12/07 01:50:58 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+25/12/07 01:50:58 INFO SparkUI: Stopped Spark web UI at http://fa25-cs425-8801.cs.illinois.edu:4040
+25/12/07 01:50:58 INFO StandaloneSchedulerBackend: Shutting down all executors
+25/12/07 01:50:58 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+25/12/07 01:50:58 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+25/12/07 01:50:58 INFO MemoryStore: MemoryStore cleared
+25/12/07 01:50:58 INFO BlockManager: BlockManager stopped
+25/12/07 01:50:58 INFO BlockManagerMaster: BlockManagerMaster stopped
+25/12/07 01:50:58 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+25/12/07 01:50:58 INFO SparkContext: Successfully stopped SparkContext
+25/12/07 01:50:58 INFO ShutdownHookManager: Shutdown hook called
+25/12/07 01:50:58 INFO ShutdownHookManager: Deleting directory /tmp/spark-d2a3f30a-578f-4b98-9575-464ee29cb2e2/pyspark-3e194d61-7896-4243-a000-31914e0e4e05
+25/12/07 01:50:58 INFO ShutdownHookManager: Deleting directory /tmp/spark-d2a3f30a-578f-4b98-9575-464ee29cb2e2
+25/12/07 01:50:58 INFO ShutdownHookManager: Deleting directory /tmp/spark-5eff7aa3-2069-4968-b30d-f84d1d0ccfb3
+25/12/07 01:50:58 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-6be25178-873b-4a77-9846-e3b3b317570f
+
+===== APP1 (Filter+Count) RUN 2 @ Sun Dec  7 01:50:59 AM CST 2025 =====
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+25/12/07 01:51:02 INFO SparkContext: Running Spark version 4.0.1
+25/12/07 01:51:02 INFO SparkContext: OS info Linux, 5.14.0-611.11.1.el9_7.x86_64, amd64
+25/12/07 01:51:02 INFO SparkContext: Java version 17.0.17
+25/12/07 01:51:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+25/12/07 01:51:02 INFO ResourceUtils: ==============================================================
+25/12/07 01:51:02 INFO ResourceUtils: No custom resources configured for spark.driver.
+25/12/07 01:51:02 INFO ResourceUtils: ==============================================================
+25/12/07 01:51:02 INFO SparkContext: Submitted application: MP4-App1-FilterCount
+25/12/07 01:51:02 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+25/12/07 01:51:02 INFO ResourceProfile: Limiting resource is cpu
+25/12/07 01:51:02 INFO ResourceProfileManager: Added ResourceProfile id: 0
+25/12/07 01:51:02 INFO SecurityManager: Changing view acls to: acloh2
+25/12/07 01:51:02 INFO SecurityManager: Changing modify acls to: acloh2
+25/12/07 01:51:02 INFO SecurityManager: Changing view acls groups to: acloh2
+25/12/07 01:51:02 INFO SecurityManager: Changing modify acls groups to: acloh2
+25/12/07 01:51:02 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: acloh2 groups with view permissions: EMPTY; users with modify permissions: acloh2; groups with modify permissions: EMPTY; RPC SSL disabled
+25/12/07 01:51:02 INFO Utils: Successfully started service 'sparkDriver' on port 38777.
+25/12/07 01:51:02 INFO SparkEnv: Registering MapOutputTracker
+25/12/07 01:51:02 INFO SparkEnv: Registering BlockManagerMaster
+25/12/07 01:51:02 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+25/12/07 01:51:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+25/12/07 01:51:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+25/12/07 01:51:03 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c77d1208-7f89-45f0-a75d-20c66145851b
+25/12/07 01:51:03 INFO SparkEnv: Registering OutputCommitCoordinator
+25/12/07 01:51:03 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+25/12/07 01:51:03 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+25/12/07 01:51:03 INFO SecurityManager: Changing view acls to: acloh2
+25/12/07 01:51:03 INFO SecurityManager: Changing modify acls to: acloh2
+25/12/07 01:51:03 INFO SecurityManager: Changing view acls groups to: acloh2
+25/12/07 01:51:03 INFO SecurityManager: Changing modify acls groups to: acloh2
+25/12/07 01:51:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: acloh2 groups with view permissions: EMPTY; users with modify permissions: acloh2; groups with modify permissions: EMPTY; RPC SSL disabled
+25/12/07 01:51:03 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://fa25-cs425-8801.cs.illinois.edu:7077...
+25/12/07 01:51:03 INFO TransportClientFactory: Successfully created connection to fa25-cs425-8801.cs.illinois.edu/172.22.155.36:7077 after 37 ms (0 ms spent in bootstraps)
+25/12/07 01:51:03 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20251207015103-0003
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/0 on worker-20251206233021-172.22.95.224-41641 (172.22.95.224:41641) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/0 on hostPort 172.22.95.224:41641 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/1 on worker-20251206233021-172.22.95.223-42749 (172.22.95.223:42749) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/1 on hostPort 172.22.95.223:42749 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39001.
+25/12/07 01:51:04 INFO NettyBlockTransferService: Server created on fa25-cs425-8801.cs.illinois.edu:39001
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/2 on worker-20251206233021-172.22.95.222-33189 (172.22.95.222:33189) with 2 core(s)
+25/12/07 01:51:04 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/2 on hostPort 172.22.95.222:33189 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/3 on worker-20251206233021-172.22.159.38-44175 (172.22.159.38:44175) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/3 on hostPort 172.22.159.38:44175 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/4 on worker-20251206233021-172.22.159.37-38435 (172.22.159.37:38435) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/4 on hostPort 172.22.159.37:38435 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/5 on worker-20251206233021-172.22.159.36-36213 (172.22.159.36:36213) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/5 on hostPort 172.22.159.36:36213 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/6 on worker-20251206233021-172.22.155.39-33341 (172.22.155.39:33341) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/6 on hostPort 172.22.155.39:33341 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/7 on worker-20251206233021-172.22.155.38-34075 (172.22.155.38:34075) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/7 on hostPort 172.22.155.38:34075 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015103-0003/8 on worker-20251206233021-172.22.155.37-42287 (172.22.155.37:42287) with 2 core(s)
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015103-0003/8 on hostPort 172.22.155.37:42287 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:04 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 39001, None)
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/0 is now RUNNING
+25/12/07 01:51:04 INFO BlockManagerMasterEndpoint: Registering block manager fa25-cs425-8801.cs.illinois.edu:39001 with 434.4 MiB RAM, BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 39001, None)
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/3 is now RUNNING
+25/12/07 01:51:04 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 39001, None)
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/1 is now RUNNING
+25/12/07 01:51:04 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 39001, None)
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/5 is now RUNNING
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/2 is now RUNNING
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/8 is now RUNNING
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/4 is now RUNNING
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/6 is now RUNNING
+25/12/07 01:51:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015103-0003/7 is now RUNNING
+25/12/07 01:51:04 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.38:52356) with ID 3, ResourceProfileId 0
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.223:34182) with ID 1, ResourceProfileId 0
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.36:37266) with ID 5, ResourceProfileId 0
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.38:45799 with 434.4 MiB RAM, BlockManagerId(3, 172.22.159.38, 45799, None)
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.36:34615 with 434.4 MiB RAM, BlockManagerId(5, 172.22.159.36, 34615, None)
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.223:36925 with 434.4 MiB RAM, BlockManagerId(1, 172.22.95.223, 36925, None)
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.37:38696) with ID 8, ResourceProfileId 0
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.224:44390) with ID 0, ResourceProfileId 0
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.222:37580) with ID 2, ResourceProfileId 0
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.39:41626) with ID 6, ResourceProfileId 0
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.37:42089 with 434.4 MiB RAM, BlockManagerId(8, 172.22.155.37, 42089, None)
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.38:36982) with ID 7, ResourceProfileId 0
+25/12/07 01:51:07 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+25/12/07 01:51:07 INFO SharedState: Warehouse path is 'file:/opt/gxx/cs425-g88-mp4/spark-warehouse'.
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.224:45337 with 434.4 MiB RAM, BlockManagerId(0, 172.22.95.224, 45337, None)
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.222:42791 with 434.4 MiB RAM, BlockManagerId(2, 172.22.95.222, 42791, None)
+25/12/07 01:51:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.37:43734) with ID 4, ResourceProfileId 0
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.39:40167 with 434.4 MiB RAM, BlockManagerId(6, 172.22.155.39, 40167, None)
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.38:37723 with 434.4 MiB RAM, BlockManagerId(7, 172.22.155.38, 37723, None)
+25/12/07 01:51:07 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.37:41715 with 434.4 MiB RAM, BlockManagerId(4, 172.22.159.37, 41715, None)
+25/12/07 01:51:08 INFO InMemoryFileIndex: It took 46 ms to list leaf files for 1 paths.
+25/12/07 01:51:09 INFO InMemoryFileIndex: It took 2 ms to list leaf files for 1 paths.
+25/12/07 01:51:09 INFO FileSourceStrategy: Pushed Filters: 
+25/12/07 01:51:09 INFO FileSourceStrategy: Post-Scan Filters: Set((length(trim(value#0, None)) > 0))
+25/12/07 01:51:10 INFO CodeGenerator: Code generated in 378.687939 ms
+25/12/07 01:51:10 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+25/12/07 01:51:10 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 214.4 KiB, free 434.2 MiB)
+25/12/07 01:51:10 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 38.7 KiB, free 434.2 MiB)
+25/12/07 01:51:10 INFO SparkContext: Created broadcast 0 from csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:51:10 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:11 INFO SparkContext: Starting job: csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:51:11 INFO DAGScheduler: Got job 0 (csv at NativeMethodAccessorImpl.java:0) with 1 output partitions
+25/12/07 01:51:11 INFO DAGScheduler: Final stage: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0)
+25/12/07 01:51:11 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:51:11 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:11 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+25/12/07 01:51:11 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 14.3 KiB, free 434.1 MiB)
+25/12/07 01:51:11 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.8 KiB, free 434.1 MiB)
+25/12/07 01:51:11 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:11 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:11 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+25/12/07 01:51:11 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.22.155.37,executor 8, partition 0, PROCESS_LOCAL, 10249 bytes) 
+25/12/07 01:51:13 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1920 ms on 172.22.155.37 (executor 8) (1/1)
+25/12/07 01:51:13 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+25/12/07 01:51:13 INFO DAGScheduler: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0) finished in 2071 ms
+25/12/07 01:51:13 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:51:13 INFO TaskSchedulerImpl: Canceling stage 0
+25/12/07 01:51:13 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+25/12/07 01:51:13 INFO DAGScheduler: Job 0 finished: csv at NativeMethodAccessorImpl.java:0, took 2125.480968 ms
+25/12/07 01:51:13 INFO CodeGenerator: Code generated in 28.481782 ms
+25/12/07 01:51:13 INFO FileSourceStrategy: Pushed Filters: 
+25/12/07 01:51:13 INFO FileSourceStrategy: Post-Scan Filters: Set()
+25/12/07 01:51:13 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 214.4 KiB, free 433.9 MiB)
+25/12/07 01:51:13 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 38.7 KiB, free 433.9 MiB)
+25/12/07 01:51:13 INFO SparkContext: Created broadcast 2 from csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:51:13 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:14 INFO FileSourceStrategy: Pushed Filters: Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(StringContains(_c0,FOO),StringContains(_c1,FOO)),StringContains(_c2,FOO)),StringContains(_c3,FOO)),StringContains(_c4,FOO)),StringContains(_c5,FOO)),StringContains(_c6,FOO)),StringContains(_c7,FOO)),StringContains(_c8,FOO)),StringContains(_c9,FOO)),StringContains(_c10,FOO)),StringContains(_c11,FOO)),StringContains(_c12,FOO)),StringContains(_c13,FOO)),StringContains(_c14,FOO)),StringContains(_c15,FOO)),StringContains(_c16,FOO)),StringContains(_c17,FOO)),StringContains(_c18,FOO)),StringContains(_c19,FOO)),StringContains(_c20,FOO)),StringContains(_c21,FOO))
+25/12/07 01:51:14 INFO FileSourceStrategy: Post-Scan Filters: Set((((((((((((((((((((((Contains(_c0#17, FOO) OR Contains(_c1#18, FOO)) OR Contains(_c2#19, FOO)) OR Contains(_c3#20, FOO)) OR Contains(_c4#21, FOO)) OR Contains(_c5#22, FOO)) OR Contains(_c6#23, FOO)) OR Contains(_c7#24, FOO)) OR Contains(_c8#25, FOO)) OR Contains(_c9#26, FOO)) OR Contains(_c10#27, FOO)) OR Contains(_c11#28, FOO)) OR Contains(_c12#29, FOO)) OR Contains(_c13#30, FOO)) OR Contains(_c14#31, FOO)) OR Contains(_c15#32, FOO)) OR Contains(_c16#33, FOO)) OR Contains(_c17#34, FOO)) OR Contains(_c18#35, FOO)) OR Contains(_c19#36, FOO)) OR Contains(_c20#37, FOO)) OR Contains(_c21#38, FOO)))
+25/12/07 01:51:14 INFO CodeGenerator: Code generated in 73.847454 ms
+25/12/07 01:51:14 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 214.4 KiB, free 433.7 MiB)
+25/12/07 01:51:14 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 433.7 MiB)
+25/12/07 01:51:14 INFO SparkContext: Created broadcast 3 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:14 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:14 INFO DAGScheduler: Registering RDD 14 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 0
+25/12/07 01:51:14 INFO DAGScheduler: Got map stage job 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:14 INFO DAGScheduler: Final stage: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:14 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:51:14 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:14 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:14 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 37.6 KiB, free 433.6 MiB)
+25/12/07 01:51:14 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 14.2 KiB, free 433.6 MiB)
+25/12/07 01:51:14 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:14 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:14 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+25/12/07 01:51:14 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (172.22.159.38,executor 3, partition 0, PROCESS_LOCAL, 10238 bytes) 
+25/12/07 01:51:16 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 2131 ms on 172.22.159.38 (executor 3) (1/1)
+25/12/07 01:51:16 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
+25/12/07 01:51:16 INFO DAGScheduler: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 2196 ms
+25/12/07 01:51:16 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:16 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:16 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:16 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:16 INFO CodeGenerator: Code generated in 29.612206 ms
+25/12/07 01:51:16 INFO DAGScheduler: Registering RDD 17 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 1
+25/12/07 01:51:16 INFO DAGScheduler: Got map stage job 2 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 3 output partitions
+25/12/07 01:51:16 INFO DAGScheduler: Final stage: ShuffleMapStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:16 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+25/12/07 01:51:16 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:16 INFO DAGScheduler: Submitting ShuffleMapStage 3 (MapPartitionsRDD[17] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:16 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 14.6 KiB, free 434.1 MiB)
+25/12/07 01:51:16 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 7.2 KiB, free 434.1 MiB)
+25/12/07 01:51:16 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:16 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 3 (MapPartitionsRDD[17] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2))
+25/12/07 01:51:16 INFO TaskSchedulerImpl: Adding task set 3.0 with 3 tasks resource profile 0
+25/12/07 01:51:16 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 2) (172.22.159.38,executor 3, partition 0, NODE_LOCAL, 9624 bytes) 
+25/12/07 01:51:16 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 3) (172.22.95.224,executor 0, partition 1, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:16 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 4) (172.22.155.38,executor 7, partition 2, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:16 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.159.38:52356
+25/12/07 01:51:17 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 2) in 270 ms on 172.22.159.38 (executor 3) (1/3)
+25/12/07 01:51:17 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.95.224:44390
+25/12/07 01:51:17 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.155.38:36982
+25/12/07 01:51:18 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 4) in 1342 ms on 172.22.155.38 (executor 7) (2/3)
+25/12/07 01:51:18 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 3) in 1378 ms on 172.22.95.224 (executor 0) (3/3)
+25/12/07 01:51:18 INFO TaskSchedulerImpl: Removed TaskSet 3.0 whose tasks have all completed, from pool 
+25/12/07 01:51:18 INFO DAGScheduler: ShuffleMapStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 1430 ms
+25/12/07 01:51:18 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:18 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:18 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:18 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:18 INFO CodeGenerator: Code generated in 17.602406 ms
+25/12/07 01:51:18 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:18 INFO DAGScheduler: Got job 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:18 INFO DAGScheduler: Final stage: ResultStage 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:18 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 5)
+25/12/07 01:51:18 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:18 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:18 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 13.6 KiB, free 434.1 MiB)
+25/12/07 01:51:18 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 6.5 KiB, free 434.1 MiB)
+25/12/07 01:51:18 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:18 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 6 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:18 INFO TaskSchedulerImpl: Adding task set 6.0 with 1 tasks resource profile 0
+25/12/07 01:51:18 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 5) (172.22.95.224,executor 0, partition 0, NODE_LOCAL, 9635 bytes) 
+25/12/07 01:51:18 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.22.95.224:44390
+25/12/07 01:51:18 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 5) in 215 ms on 172.22.95.224 (executor 0) (1/1)
+25/12/07 01:51:18 INFO TaskSchedulerImpl: Removed TaskSet 6.0 whose tasks have all completed, from pool 
+25/12/07 01:51:18 INFO DAGScheduler: ResultStage 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 251 ms
+25/12/07 01:51:18 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:51:18 INFO TaskSchedulerImpl: Canceling stage 6
+25/12/07 01:51:18 INFO TaskSchedulerImpl: Killing all running tasks in stage 6: Stage finished
+25/12/07 01:51:18 INFO DAGScheduler: Job 3 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 255.391689 ms
+rows_out: 1
+duration_sec: 4.680732
+throughput_tuples_per_sec: 0.213642
+25/12/07 01:51:18 INFO FileSourceStrategy: Pushed Filters: Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(StringContains(_c0,FOO),StringContains(_c1,FOO)),StringContains(_c2,FOO)),StringContains(_c3,FOO)),StringContains(_c4,FOO)),StringContains(_c5,FOO)),StringContains(_c6,FOO)),StringContains(_c7,FOO)),StringContains(_c8,FOO)),StringContains(_c9,FOO)),StringContains(_c10,FOO)),StringContains(_c11,FOO)),StringContains(_c12,FOO)),StringContains(_c13,FOO)),StringContains(_c14,FOO)),StringContains(_c15,FOO)),StringContains(_c16,FOO)),StringContains(_c17,FOO)),StringContains(_c18,FOO)),StringContains(_c19,FOO)),StringContains(_c20,FOO)),StringContains(_c21,FOO))
+25/12/07 01:51:18 INFO FileSourceStrategy: Post-Scan Filters: Set((((((((((((((((((((((Contains(_c0#17, FOO) OR Contains(_c1#18, FOO)) OR Contains(_c2#19, FOO)) OR Contains(_c3#20, FOO)) OR Contains(_c4#21, FOO)) OR Contains(_c5#22, FOO)) OR Contains(_c6#23, FOO)) OR Contains(_c7#24, FOO)) OR Contains(_c8#25, FOO)) OR Contains(_c9#26, FOO)) OR Contains(_c10#27, FOO)) OR Contains(_c11#28, FOO)) OR Contains(_c12#29, FOO)) OR Contains(_c13#30, FOO)) OR Contains(_c14#31, FOO)) OR Contains(_c15#32, FOO)) OR Contains(_c16#33, FOO)) OR Contains(_c17#34, FOO)) OR Contains(_c18#35, FOO)) OR Contains(_c19#36, FOO)) OR Contains(_c20#37, FOO)) OR Contains(_c21#38, FOO)))
+25/12/07 01:51:18 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 214.4 KiB, free 433.9 MiB)
+25/12/07 01:51:18 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 434.2 MiB)
+25/12/07 01:51:18 INFO SparkContext: Created broadcast 7 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:18 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:18 INFO DAGScheduler: Registering RDD 25 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 2
+25/12/07 01:51:18 INFO DAGScheduler: Got map stage job 4 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:18 INFO DAGScheduler: Final stage: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:18 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:51:18 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:18 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[25] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:18 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 37.6 KiB, free 434.1 MiB)
+25/12/07 01:51:18 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 14.3 KiB, free 434.1 MiB)
+25/12/07 01:51:18 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:18 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[25] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:18 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+25/12/07 01:51:18 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 6) (172.22.95.224,executor 0, partition 0, PROCESS_LOCAL, 10238 bytes) 
+25/12/07 01:51:19 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 6) in 1100 ms on 172.22.95.224 (executor 0) (1/1)
+25/12/07 01:51:19 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
+25/12/07 01:51:19 INFO DAGScheduler: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 1125 ms
+25/12/07 01:51:19 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:19 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:19 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:19 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:20 INFO CodeGenerator: Code generated in 115.127004 ms
+25/12/07 01:51:20 INFO DAGScheduler: Registering RDD 28 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 3
+25/12/07 01:51:20 INFO DAGScheduler: Got map stage job 5 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 3 output partitions
+25/12/07 01:51:20 INFO DAGScheduler: Final stage: ShuffleMapStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:20 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 8)
+25/12/07 01:51:20 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:20 INFO DAGScheduler: Submitting ShuffleMapStage 9 (MapPartitionsRDD[28] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:20 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 59.5 KiB, free 434.0 MiB)
+25/12/07 01:51:20 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 23.0 KiB, free 434.0 MiB)
+25/12/07 01:51:20 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:20 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 9 (MapPartitionsRDD[28] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2))
+25/12/07 01:51:20 INFO TaskSchedulerImpl: Adding task set 9.0 with 3 tasks resource profile 0
+25/12/07 01:51:20 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 7) (172.22.95.224,executor 0, partition 0, NODE_LOCAL, 9624 bytes) 
+25/12/07 01:51:20 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 8) (172.22.155.39,executor 6, partition 1, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:20 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 9) (172.22.159.37,executor 4, partition 2, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:20 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.95.224:44390
+25/12/07 01:51:20 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 7) in 449 ms on 172.22.95.224 (executor 0) (1/3)
+25/12/07 01:51:21 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.159.37:43734
+25/12/07 01:51:21 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.155.39:41626
+25/12/07 01:51:22 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 9) in 1906 ms on 172.22.159.37 (executor 4) (2/3)
+25/12/07 01:51:22 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 8) in 2213 ms on 172.22.155.39 (executor 6) (3/3)
+25/12/07 01:51:22 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
+25/12/07 01:51:22 INFO DAGScheduler: ShuffleMapStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 2249 ms
+25/12/07 01:51:22 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:22 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:22 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:22 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:22 INFO ShufflePartitionsUtil: For shuffle(3, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+25/12/07 01:51:22 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+25/12/07 01:51:22 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+25/12/07 01:51:22 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+25/12/07 01:51:22 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+25/12/07 01:51:22 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+25/12/07 01:51:22 INFO CodeGenerator: Code generated in 32.297172 ms
+25/12/07 01:51:22 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:22 INFO DAGScheduler: Got job 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:22 INFO DAGScheduler: Final stage: ResultStage 12 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:22 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 11)
+25/12/07 01:51:22 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:22 INFO DAGScheduler: Submitting ResultStage 12 (MapPartitionsRDD[32] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:22 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 283.5 KiB, free 433.8 MiB)
+25/12/07 01:51:22 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 101.4 KiB, free 433.8 MiB)
+25/12/07 01:51:22 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:22 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 12 (MapPartitionsRDD[32] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:22 INFO TaskSchedulerImpl: Adding task set 12.0 with 1 tasks resource profile 0
+25/12/07 01:51:22 INFO TaskSetManager: Starting task 0.0 in stage 12.0 (TID 10) (172.22.95.224,executor 0, partition 0, NODE_LOCAL, 9982 bytes) 
+25/12/07 01:51:23 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 172.22.95.224:44390
+25/12/07 01:51:23 INFO TaskSetManager: Finished task 0.0 in stage 12.0 (TID 10) in 385 ms on 172.22.95.224 (executor 0) (1/1)
+25/12/07 01:51:23 INFO TaskSchedulerImpl: Removed TaskSet 12.0 whose tasks have all completed, from pool 
+25/12/07 01:51:23 INFO DAGScheduler: ResultStage 12 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 467 ms
+25/12/07 01:51:23 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:51:23 INFO TaskSchedulerImpl: Canceling stage 12
+25/12/07 01:51:23 INFO TaskSchedulerImpl: Killing all running tasks in stage 12: Stage finished
+25/12/07 01:51:23 INFO DAGScheduler: Job 6 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 471.516891 ms
+25/12/07 01:51:23 INFO FileFormatWriter: Start to commit write Job 30a9e5f8-612a-4f11-9a76-1999a76989cb.
+25/12/07 01:51:23 INFO FileFormatWriter: Write Job 30a9e5f8-612a-4f11-9a76-1999a76989cb committed. Elapsed time: 56 ms.
+25/12/07 01:51:23 INFO FileFormatWriter: Finished processing stats for write job 30a9e5f8-612a-4f11-9a76-1999a76989cb.
+overall_duration_sec: 21.140468
+25/12/07 01:51:23 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+25/12/07 01:51:23 INFO SparkUI: Stopped Spark web UI at http://fa25-cs425-8801.cs.illinois.edu:4040
+25/12/07 01:51:23 INFO StandaloneSchedulerBackend: Shutting down all executors
+25/12/07 01:51:23 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+25/12/07 01:51:23 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+25/12/07 01:51:23 INFO MemoryStore: MemoryStore cleared
+25/12/07 01:51:23 INFO BlockManager: BlockManager stopped
+25/12/07 01:51:23 INFO BlockManagerMaster: BlockManagerMaster stopped
+25/12/07 01:51:23 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+25/12/07 01:51:23 INFO SparkContext: Successfully stopped SparkContext
+25/12/07 01:51:23 INFO ShutdownHookManager: Shutdown hook called
+25/12/07 01:51:23 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-179b34fc-a4e4-434d-8af9-5d73e537c938
+25/12/07 01:51:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-7389b3ae-716d-4fd1-8005-72a5509cfcda
+25/12/07 01:51:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-aebc6bb3-04a4-4d94-9d29-88f623954300/pyspark-71ea6fbd-9571-4db7-bb94-61242061a2f3
+25/12/07 01:51:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-aebc6bb3-04a4-4d94-9d29-88f623954300
+
+===== APP1 (Filter+Count) RUN 3 @ Sun Dec  7 01:51:23 AM CST 2025 =====
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+25/12/07 01:51:26 INFO SparkContext: Running Spark version 4.0.1
+25/12/07 01:51:26 INFO SparkContext: OS info Linux, 5.14.0-611.11.1.el9_7.x86_64, amd64
+25/12/07 01:51:26 INFO SparkContext: Java version 17.0.17
+25/12/07 01:51:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+25/12/07 01:51:27 INFO ResourceUtils: ==============================================================
+25/12/07 01:51:27 INFO ResourceUtils: No custom resources configured for spark.driver.
+25/12/07 01:51:27 INFO ResourceUtils: ==============================================================
+25/12/07 01:51:27 INFO SparkContext: Submitted application: MP4-App1-FilterCount
+25/12/07 01:51:27 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+25/12/07 01:51:27 INFO ResourceProfile: Limiting resource is cpu
+25/12/07 01:51:27 INFO ResourceProfileManager: Added ResourceProfile id: 0
+25/12/07 01:51:27 INFO SecurityManager: Changing view acls to: acloh2
+25/12/07 01:51:27 INFO SecurityManager: Changing modify acls to: acloh2
+25/12/07 01:51:27 INFO SecurityManager: Changing view acls groups to: acloh2
+25/12/07 01:51:27 INFO SecurityManager: Changing modify acls groups to: acloh2
+25/12/07 01:51:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: acloh2 groups with view permissions: EMPTY; users with modify permissions: acloh2; groups with modify permissions: EMPTY; RPC SSL disabled
+25/12/07 01:51:27 INFO Utils: Successfully started service 'sparkDriver' on port 46807.
+25/12/07 01:51:27 INFO SparkEnv: Registering MapOutputTracker
+25/12/07 01:51:27 INFO SparkEnv: Registering BlockManagerMaster
+25/12/07 01:51:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+25/12/07 01:51:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+25/12/07 01:51:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+25/12/07 01:51:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-60a48e12-e136-45e3-93e0-cfa833811b51
+25/12/07 01:51:27 INFO SparkEnv: Registering OutputCommitCoordinator
+25/12/07 01:51:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+25/12/07 01:51:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+25/12/07 01:51:28 INFO SecurityManager: Changing view acls to: acloh2
+25/12/07 01:51:28 INFO SecurityManager: Changing modify acls to: acloh2
+25/12/07 01:51:28 INFO SecurityManager: Changing view acls groups to: acloh2
+25/12/07 01:51:28 INFO SecurityManager: Changing modify acls groups to: acloh2
+25/12/07 01:51:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: acloh2 groups with view permissions: EMPTY; users with modify permissions: acloh2; groups with modify permissions: EMPTY; RPC SSL disabled
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://fa25-cs425-8801.cs.illinois.edu:7077...
+25/12/07 01:51:28 INFO TransportClientFactory: Successfully created connection to fa25-cs425-8801.cs.illinois.edu/172.22.155.36:7077 after 33 ms (0 ms spent in bootstraps)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20251207015128-0004
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/0 on worker-20251206233021-172.22.95.224-41641 (172.22.95.224:41641) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/0 on hostPort 172.22.95.224:41641 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/1 on worker-20251206233021-172.22.95.223-42749 (172.22.95.223:42749) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/1 on hostPort 172.22.95.223:42749 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/2 on worker-20251206233021-172.22.95.222-33189 (172.22.95.222:33189) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/2 on hostPort 172.22.95.222:33189 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/3 on worker-20251206233021-172.22.159.38-44175 (172.22.159.38:44175) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/3 on hostPort 172.22.159.38:44175 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42743.
+25/12/07 01:51:28 INFO NettyBlockTransferService: Server created on fa25-cs425-8801.cs.illinois.edu:42743
+25/12/07 01:51:28 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/4 on worker-20251206233021-172.22.159.37-38435 (172.22.159.37:38435) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/4 on hostPort 172.22.159.37:38435 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/5 on worker-20251206233021-172.22.159.36-36213 (172.22.159.36:36213) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/5 on hostPort 172.22.159.36:36213 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/6 on worker-20251206233021-172.22.155.39-33341 (172.22.155.39:33341) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/6 on hostPort 172.22.155.39:33341 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/7 on worker-20251206233021-172.22.155.38-34075 (172.22.155.38:34075) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/7 on hostPort 172.22.155.38:34075 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20251207015128-0004/8 on worker-20251206233021-172.22.155.37-42287 (172.22.155.37:42287) with 2 core(s)
+25/12/07 01:51:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20251207015128-0004/8 on hostPort 172.22.155.37:42287 with 2 core(s), 1024.0 MiB RAM
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/0 is now RUNNING
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/1 is now RUNNING
+25/12/07 01:51:28 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 42743, None)
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/5 is now RUNNING
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/3 is now RUNNING
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/2 is now RUNNING
+25/12/07 01:51:28 INFO BlockManagerMasterEndpoint: Registering block manager fa25-cs425-8801.cs.illinois.edu:42743 with 434.4 MiB RAM, BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 42743, None)
+25/12/07 01:51:28 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 42743, None)
+25/12/07 01:51:28 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, fa25-cs425-8801.cs.illinois.edu, 42743, None)
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/7 is now RUNNING
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/6 is now RUNNING
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/4 is now RUNNING
+25/12/07 01:51:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20251207015128-0004/8 is now RUNNING
+25/12/07 01:51:29 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+25/12/07 01:51:31 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.38:37692) with ID 3, ResourceProfileId 0
+25/12/07 01:51:31 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.38:35421 with 434.4 MiB RAM, BlockManagerId(3, 172.22.159.38, 35421, None)
+25/12/07 01:51:31 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.224:39742) with ID 0, ResourceProfileId 0
+25/12/07 01:51:31 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.223:43978) with ID 1, ResourceProfileId 0
+25/12/07 01:51:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.36:51490) with ID 5, ResourceProfileId 0
+25/12/07 01:51:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.38:38440) with ID 7, ResourceProfileId 0
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.224:36913 with 434.4 MiB RAM, BlockManagerId(0, 172.22.95.224, 36913, None)
+25/12/07 01:51:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.95.222:55314) with ID 2, ResourceProfileId 0
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.223:34095 with 434.4 MiB RAM, BlockManagerId(1, 172.22.95.223, 34095, None)
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.36:41873 with 434.4 MiB RAM, BlockManagerId(5, 172.22.159.36, 41873, None)
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.38:40339 with 434.4 MiB RAM, BlockManagerId(7, 172.22.155.38, 40339, None)
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.95.222:40373 with 434.4 MiB RAM, BlockManagerId(2, 172.22.95.222, 40373, None)
+25/12/07 01:51:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.159.37:48628) with ID 4, ResourceProfileId 0
+25/12/07 01:51:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.37:35984) with ID 8, ResourceProfileId 0
+25/12/07 01:51:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.22.155.39:56260) with ID 6, ResourceProfileId 0
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.159.37:34503 with 434.4 MiB RAM, BlockManagerId(4, 172.22.159.37, 34503, None)
+25/12/07 01:51:32 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+25/12/07 01:51:32 INFO SharedState: Warehouse path is 'file:/opt/gxx/cs425-g88-mp4/spark-warehouse'.
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.37:45113 with 434.4 MiB RAM, BlockManagerId(8, 172.22.155.37, 45113, None)
+25/12/07 01:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 172.22.155.39:34497 with 434.4 MiB RAM, BlockManagerId(6, 172.22.155.39, 34497, None)
+25/12/07 01:51:33 INFO InMemoryFileIndex: It took 44 ms to list leaf files for 1 paths.
+25/12/07 01:51:33 INFO InMemoryFileIndex: It took 5 ms to list leaf files for 1 paths.
+25/12/07 01:51:35 INFO FileSourceStrategy: Pushed Filters: 
+25/12/07 01:51:35 INFO FileSourceStrategy: Post-Scan Filters: Set((length(trim(value#0, None)) > 0))
+25/12/07 01:51:35 INFO CodeGenerator: Code generated in 324.5884 ms
+25/12/07 01:51:35 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+25/12/07 01:51:35 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 214.4 KiB, free 434.2 MiB)
+25/12/07 01:51:35 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 38.7 KiB, free 434.2 MiB)
+25/12/07 01:51:35 INFO SparkContext: Created broadcast 0 from csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:51:36 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:36 INFO SparkContext: Starting job: csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:51:36 INFO DAGScheduler: Got job 0 (csv at NativeMethodAccessorImpl.java:0) with 1 output partitions
+25/12/07 01:51:36 INFO DAGScheduler: Final stage: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0)
+25/12/07 01:51:36 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:51:36 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:36 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+25/12/07 01:51:36 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 14.3 KiB, free 434.1 MiB)
+25/12/07 01:51:36 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.8 KiB, free 434.1 MiB)
+25/12/07 01:51:36 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:36 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:36 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+25/12/07 01:51:36 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.22.159.38,executor 3, partition 0, PROCESS_LOCAL, 10249 bytes) 
+25/12/07 01:51:38 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1693 ms on 172.22.159.38 (executor 3) (1/1)
+25/12/07 01:51:38 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+25/12/07 01:51:38 INFO DAGScheduler: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0) finished in 1877 ms
+25/12/07 01:51:38 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:51:38 INFO TaskSchedulerImpl: Canceling stage 0
+25/12/07 01:51:38 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+25/12/07 01:51:38 INFO DAGScheduler: Job 0 finished: csv at NativeMethodAccessorImpl.java:0, took 1933.679925 ms
+25/12/07 01:51:38 INFO CodeGenerator: Code generated in 13.879924 ms
+25/12/07 01:51:38 INFO FileSourceStrategy: Pushed Filters: 
+25/12/07 01:51:38 INFO FileSourceStrategy: Post-Scan Filters: Set()
+25/12/07 01:51:38 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 214.4 KiB, free 433.9 MiB)
+25/12/07 01:51:38 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 38.7 KiB, free 433.9 MiB)
+25/12/07 01:51:38 INFO SparkContext: Created broadcast 2 from csv at NativeMethodAccessorImpl.java:0
+25/12/07 01:51:38 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:39 INFO FileSourceStrategy: Pushed Filters: Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(StringContains(_c0,FOO),StringContains(_c1,FOO)),StringContains(_c2,FOO)),StringContains(_c3,FOO)),StringContains(_c4,FOO)),StringContains(_c5,FOO)),StringContains(_c6,FOO)),StringContains(_c7,FOO)),StringContains(_c8,FOO)),StringContains(_c9,FOO)),StringContains(_c10,FOO)),StringContains(_c11,FOO)),StringContains(_c12,FOO)),StringContains(_c13,FOO)),StringContains(_c14,FOO)),StringContains(_c15,FOO)),StringContains(_c16,FOO)),StringContains(_c17,FOO)),StringContains(_c18,FOO)),StringContains(_c19,FOO)),StringContains(_c20,FOO)),StringContains(_c21,FOO))
+25/12/07 01:51:39 INFO FileSourceStrategy: Post-Scan Filters: Set((((((((((((((((((((((Contains(_c0#17, FOO) OR Contains(_c1#18, FOO)) OR Contains(_c2#19, FOO)) OR Contains(_c3#20, FOO)) OR Contains(_c4#21, FOO)) OR Contains(_c5#22, FOO)) OR Contains(_c6#23, FOO)) OR Contains(_c7#24, FOO)) OR Contains(_c8#25, FOO)) OR Contains(_c9#26, FOO)) OR Contains(_c10#27, FOO)) OR Contains(_c11#28, FOO)) OR Contains(_c12#29, FOO)) OR Contains(_c13#30, FOO)) OR Contains(_c14#31, FOO)) OR Contains(_c15#32, FOO)) OR Contains(_c16#33, FOO)) OR Contains(_c17#34, FOO)) OR Contains(_c18#35, FOO)) OR Contains(_c19#36, FOO)) OR Contains(_c20#37, FOO)) OR Contains(_c21#38, FOO)))
+25/12/07 01:51:39 INFO CodeGenerator: Code generated in 127.645714 ms
+25/12/07 01:51:39 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 214.4 KiB, free 433.7 MiB)
+25/12/07 01:51:39 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 433.7 MiB)
+25/12/07 01:51:39 INFO SparkContext: Created broadcast 3 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:39 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:39 INFO DAGScheduler: Registering RDD 14 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 0
+25/12/07 01:51:39 INFO DAGScheduler: Got map stage job 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:39 INFO DAGScheduler: Final stage: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:39 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:51:39 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:39 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:39 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 37.6 KiB, free 433.6 MiB)
+25/12/07 01:51:39 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 14.2 KiB, free 433.6 MiB)
+25/12/07 01:51:39 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:39 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:39 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+25/12/07 01:51:39 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (172.22.159.38,executor 3, partition 0, PROCESS_LOCAL, 10238 bytes) 
+25/12/07 01:51:40 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 883 ms on 172.22.159.38 (executor 3) (1/1)
+25/12/07 01:51:40 INFO DAGScheduler: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 940 ms
+25/12/07 01:51:40 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:40 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:40 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:40 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:40 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
+25/12/07 01:51:40 INFO CodeGenerator: Code generated in 21.940535 ms
+25/12/07 01:51:40 INFO DAGScheduler: Registering RDD 17 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 1
+25/12/07 01:51:40 INFO DAGScheduler: Got map stage job 2 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 3 output partitions
+25/12/07 01:51:40 INFO DAGScheduler: Final stage: ShuffleMapStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:40 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+25/12/07 01:51:40 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:40 INFO DAGScheduler: Submitting ShuffleMapStage 3 (MapPartitionsRDD[17] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:40 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 14.6 KiB, free 434.1 MiB)
+25/12/07 01:51:40 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 7.2 KiB, free 434.1 MiB)
+25/12/07 01:51:40 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:40 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 3 (MapPartitionsRDD[17] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2))
+25/12/07 01:51:40 INFO TaskSchedulerImpl: Adding task set 3.0 with 3 tasks resource profile 0
+25/12/07 01:51:40 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 2) (172.22.159.38,executor 3, partition 0, NODE_LOCAL, 9624 bytes) 
+25/12/07 01:51:40 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 3) (172.22.159.37,executor 4, partition 1, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:40 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 4) (172.22.159.36,executor 5, partition 2, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:40 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.159.38:37692
+25/12/07 01:51:40 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 2) in 302 ms on 172.22.159.38 (executor 3) (1/3)
+25/12/07 01:51:41 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.159.36:51490
+25/12/07 01:51:41 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.22.159.37:48628
+25/12/07 01:51:42 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 3) in 1409 ms on 172.22.159.37 (executor 4) (2/3)
+25/12/07 01:51:42 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 4) in 1530 ms on 172.22.159.36 (executor 5) (3/3)
+25/12/07 01:51:42 INFO DAGScheduler: ShuffleMapStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 1571 ms
+25/12/07 01:51:42 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:42 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:42 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:42 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:42 INFO TaskSchedulerImpl: Removed TaskSet 3.0 whose tasks have all completed, from pool 
+25/12/07 01:51:42 INFO CodeGenerator: Code generated in 14.933396 ms
+25/12/07 01:51:42 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:42 INFO DAGScheduler: Got job 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:42 INFO DAGScheduler: Final stage: ResultStage 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:42 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 5)
+25/12/07 01:51:42 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:42 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:42 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 13.6 KiB, free 434.1 MiB)
+25/12/07 01:51:42 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 6.5 KiB, free 434.1 MiB)
+25/12/07 01:51:42 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:42 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 6 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:42 INFO TaskSchedulerImpl: Adding task set 6.0 with 1 tasks resource profile 0
+25/12/07 01:51:42 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 5) (172.22.159.37,executor 4, partition 0, NODE_LOCAL, 9635 bytes) 
+25/12/07 01:51:42 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.22.159.37:48628
+25/12/07 01:51:42 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 5) in 188 ms on 172.22.159.37 (executor 4) (1/1)
+25/12/07 01:51:42 INFO TaskSchedulerImpl: Removed TaskSet 6.0 whose tasks have all completed, from pool 
+25/12/07 01:51:42 INFO DAGScheduler: ResultStage 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 221 ms
+25/12/07 01:51:42 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:51:42 INFO TaskSchedulerImpl: Canceling stage 6
+25/12/07 01:51:42 INFO TaskSchedulerImpl: Killing all running tasks in stage 6: Stage finished
+25/12/07 01:51:42 INFO DAGScheduler: Job 3 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 225.106374 ms
+rows_out: 1
+duration_sec: 3.579013
+throughput_tuples_per_sec: 0.279407
+25/12/07 01:51:42 INFO FileSourceStrategy: Pushed Filters: Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(StringContains(_c0,FOO),StringContains(_c1,FOO)),StringContains(_c2,FOO)),StringContains(_c3,FOO)),StringContains(_c4,FOO)),StringContains(_c5,FOO)),StringContains(_c6,FOO)),StringContains(_c7,FOO)),StringContains(_c8,FOO)),StringContains(_c9,FOO)),StringContains(_c10,FOO)),StringContains(_c11,FOO)),StringContains(_c12,FOO)),StringContains(_c13,FOO)),StringContains(_c14,FOO)),StringContains(_c15,FOO)),StringContains(_c16,FOO)),StringContains(_c17,FOO)),StringContains(_c18,FOO)),StringContains(_c19,FOO)),StringContains(_c20,FOO)),StringContains(_c21,FOO))
+25/12/07 01:51:42 INFO FileSourceStrategy: Post-Scan Filters: Set((((((((((((((((((((((Contains(_c0#17, FOO) OR Contains(_c1#18, FOO)) OR Contains(_c2#19, FOO)) OR Contains(_c3#20, FOO)) OR Contains(_c4#21, FOO)) OR Contains(_c5#22, FOO)) OR Contains(_c6#23, FOO)) OR Contains(_c7#24, FOO)) OR Contains(_c8#25, FOO)) OR Contains(_c9#26, FOO)) OR Contains(_c10#27, FOO)) OR Contains(_c11#28, FOO)) OR Contains(_c12#29, FOO)) OR Contains(_c13#30, FOO)) OR Contains(_c14#31, FOO)) OR Contains(_c15#32, FOO)) OR Contains(_c16#33, FOO)) OR Contains(_c17#34, FOO)) OR Contains(_c18#35, FOO)) OR Contains(_c19#36, FOO)) OR Contains(_c20#37, FOO)) OR Contains(_c21#38, FOO)))
+25/12/07 01:51:42 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 214.4 KiB, free 433.9 MiB)
+25/12/07 01:51:42 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 433.9 MiB)
+25/12/07 01:51:42 INFO SparkContext: Created broadcast 7 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:42 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+25/12/07 01:51:42 INFO DAGScheduler: Registering RDD 25 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 2
+25/12/07 01:51:42 INFO DAGScheduler: Got map stage job 4 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:42 INFO DAGScheduler: Final stage: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:42 INFO DAGScheduler: Parents of final stage: List()
+25/12/07 01:51:42 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:42 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[25] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:42 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 37.6 KiB, free 434.1 MiB)
+25/12/07 01:51:42 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 14.3 KiB, free 434.1 MiB)
+25/12/07 01:51:42 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:42 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[25] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:42 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+25/12/07 01:51:42 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 6) (172.22.155.37,executor 8, partition 0, PROCESS_LOCAL, 10238 bytes) 
+25/12/07 01:51:45 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 6) in 2400 ms on 172.22.155.37 (executor 8) (1/1)
+25/12/07 01:51:45 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
+25/12/07 01:51:45 INFO DAGScheduler: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 2426 ms
+25/12/07 01:51:45 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:45 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:45 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:45 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:45 INFO CodeGenerator: Code generated in 99.95265 ms
+25/12/07 01:51:45 INFO DAGScheduler: Registering RDD 28 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 3
+25/12/07 01:51:45 INFO DAGScheduler: Got map stage job 5 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 3 output partitions
+25/12/07 01:51:45 INFO DAGScheduler: Final stage: ShuffleMapStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:45 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 8)
+25/12/07 01:51:45 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:45 INFO DAGScheduler: Submitting ShuffleMapStage 9 (MapPartitionsRDD[28] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:45 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 59.5 KiB, free 434.0 MiB)
+25/12/07 01:51:45 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 23.0 KiB, free 434.0 MiB)
+25/12/07 01:51:45 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:45 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 9 (MapPartitionsRDD[28] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2))
+25/12/07 01:51:45 INFO TaskSchedulerImpl: Adding task set 9.0 with 3 tasks resource profile 0
+25/12/07 01:51:45 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 7) (172.22.155.37,executor 8, partition 0, NODE_LOCAL, 9624 bytes) 
+25/12/07 01:51:45 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 8) (172.22.95.224,executor 0, partition 1, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:45 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 9) (172.22.95.222,executor 2, partition 2, PROCESS_LOCAL, 9624 bytes) 
+25/12/07 01:51:45 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.155.37:35984
+25/12/07 01:51:46 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 7) in 579 ms on 172.22.155.37 (executor 8) (1/3)
+25/12/07 01:51:46 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.95.224:39742
+25/12/07 01:51:46 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.22.95.222:55314
+25/12/07 01:51:47 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 8) in 1990 ms on 172.22.95.224 (executor 0) (2/3)
+25/12/07 01:51:47 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 9) in 2241 ms on 172.22.95.222 (executor 2) (3/3)
+25/12/07 01:51:47 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
+25/12/07 01:51:47 INFO DAGScheduler: ShuffleMapStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 2267 ms
+25/12/07 01:51:47 INFO DAGScheduler: looking for newly runnable stages
+25/12/07 01:51:47 INFO DAGScheduler: running: HashSet()
+25/12/07 01:51:47 INFO DAGScheduler: waiting: HashSet()
+25/12/07 01:51:47 INFO DAGScheduler: failed: HashSet()
+25/12/07 01:51:47 INFO ShufflePartitionsUtil: For shuffle(3, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+25/12/07 01:51:47 INFO PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+25/12/07 01:51:47 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+25/12/07 01:51:47 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+25/12/07 01:51:47 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+25/12/07 01:51:47 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+25/12/07 01:51:47 INFO CodeGenerator: Code generated in 25.519449 ms
+25/12/07 01:51:47 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+25/12/07 01:51:47 INFO DAGScheduler: Got job 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+25/12/07 01:51:47 INFO DAGScheduler: Final stage: ResultStage 12 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+25/12/07 01:51:47 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 11)
+25/12/07 01:51:47 INFO DAGScheduler: Missing parents: List()
+25/12/07 01:51:47 INFO DAGScheduler: Submitting ResultStage 12 (MapPartitionsRDD[32] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+25/12/07 01:51:48 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 283.5 KiB, free 433.8 MiB)
+25/12/07 01:51:48 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 101.4 KiB, free 433.7 MiB)
+25/12/07 01:51:48 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1676
+25/12/07 01:51:48 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 12 (MapPartitionsRDD[32] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+25/12/07 01:51:48 INFO TaskSchedulerImpl: Adding task set 12.0 with 1 tasks resource profile 0
+25/12/07 01:51:48 INFO TaskSetManager: Starting task 0.0 in stage 12.0 (TID 10) (172.22.155.37,executor 8, partition 0, NODE_LOCAL, 9982 bytes) 
+25/12/07 01:51:48 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 172.22.155.37:35984
+25/12/07 01:51:48 INFO TaskSetManager: Finished task 0.0 in stage 12.0 (TID 10) in 386 ms on 172.22.155.37 (executor 8) (1/1)
+25/12/07 01:51:48 INFO TaskSchedulerImpl: Removed TaskSet 12.0 whose tasks have all completed, from pool 
+25/12/07 01:51:48 INFO DAGScheduler: ResultStage 12 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 468 ms
+25/12/07 01:51:48 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+25/12/07 01:51:48 INFO TaskSchedulerImpl: Canceling stage 12
+25/12/07 01:51:48 INFO TaskSchedulerImpl: Killing all running tasks in stage 12: Stage finished
+25/12/07 01:51:48 INFO DAGScheduler: Job 6 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 479.85661 ms
+25/12/07 01:51:48 INFO FileFormatWriter: Start to commit write Job ea37f05c-ff4a-4570-b5ce-442d1fc04837.
+25/12/07 01:51:48 INFO FileFormatWriter: Write Job ea37f05c-ff4a-4570-b5ce-442d1fc04837 committed. Elapsed time: 62 ms.
+25/12/07 01:51:48 INFO FileFormatWriter: Finished processing stats for write job ea37f05c-ff4a-4570-b5ce-442d1fc04837.
+25/12/07 01:51:48 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+overall_duration_sec: 21.752393
+25/12/07 01:51:48 INFO SparkUI: Stopped Spark web UI at http://fa25-cs425-8801.cs.illinois.edu:4040
+25/12/07 01:51:48 INFO StandaloneSchedulerBackend: Shutting down all executors
+25/12/07 01:51:48 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+25/12/07 01:51:48 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+25/12/07 01:51:48 INFO MemoryStore: MemoryStore cleared
+25/12/07 01:51:48 INFO BlockManager: BlockManager stopped
+25/12/07 01:51:48 INFO BlockManagerMaster: BlockManagerMaster stopped
+25/12/07 01:51:48 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+25/12/07 01:51:48 INFO SparkContext: Successfully stopped SparkContext
+25/12/07 01:51:49 INFO ShutdownHookManager: Shutdown hook called
+25/12/07 01:51:49 INFO ShutdownHookManager: Deleting directory /tmp/spark-0910b71f-8aa4-49d9-8bf6-3ff5dcbea9dc
+25/12/07 01:51:49 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-b529fe0e-f8f3-4a92-b840-ed48c5b1921f
+25/12/07 01:51:49 INFO ShutdownHookManager: Deleting directory /tmp/spark-02717b71-36f6-4dba-914f-43ce4686bdf5
+25/12/07 01:51:49 INFO ShutdownHookManager: Deleting directory /tmp/spark-0910b71f-8aa4-49d9-8bf6-3ff5dcbea9dc/pyspark-86a9b6a8-8c00-4809-9eb0-d73ae38e620e
+
+  spark-submit --master "$MASTER_URL" \
+    spark_script/spark_filter_count.py \
+    --input datasets/dataset1.csv \
+    --pattern "Street" \
+    --column 5 \
+    --parallelism 3 \
+    --output "/tmp/app1_run${run}_out" \
+    2>&1 | tee -a "$LOG_FILE"
+Filtering for Street
+
+rows_out: 7
+duration_sec: 5.198459
+throughput_tuples_per_sec: 1.346553
+overall_duration_sec: 22.441594
+
+rows_out: 7
+duration_sec: 4.533705
+throughput_tuples_per_sec: 1.543991
+overall_duration_sec: 21.355178
+
+rows_out: 7
+duration_sec: 4.836628
+throughput_tuples_per_sec: 1.447289
+overall_duration_sec: 20.455646
+
+assuming rainstorm takes 10-15 seconds to run
+4.533705 / 10 *  1.447289 = 0.656158137575
+5.198459 / 11 * 1.346553 = 0.636363687439
+4.836628 / 15 * 1.543991 = 0.497847340157
+
+  spark-submit --master "$MASTER_URL" \
+    spark_script/spark_filter_transform.py \
+    --input datasets/dataset2.csv \
+    --pattern "2022" \
+    --parallelism 3 \
+    --output "/tmp/app2_run${run}_out" \
+    2>&1 | tee -a "$LOG_FILE"
+
+rows_out: 3007
+duration_sec: 3.751258
+throughput_tuples_per_sec: 801.597729
+
+rows_out: 3007
+duration_sec: 3.802571
+throughput_tuples_per_sec: 790.780702
+overall_duration_sec: 18.542040
+
+rows_out: 3007
+duration_sec: 4.007796
+throughput_tuples_per_sec: 750.287635
+overall_duration_sec: 18.799873
+
+we took 30 seconds
+
+3.751258 / 35 * 790.780702 = 84.7549267035
+3.802571 / 25 * 750.287635 = 114.1208801
+4.007796 / 30 * 801.597729 = 107.08800573

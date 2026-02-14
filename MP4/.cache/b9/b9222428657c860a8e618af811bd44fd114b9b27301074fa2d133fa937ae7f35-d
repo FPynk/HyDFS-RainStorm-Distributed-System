@@ -1,0 +1,8 @@
+./Mother.go
+./TaskProcess.go
+./FileOps.go
+./Message.go
+./Presence.go
+./Utility.go
+./PostOffice.go
+./mother_taskprocess_integration_test.go

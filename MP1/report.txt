@@ -1,0 +1,17 @@
+CS 425 MP1 Report
+acloh2, hueyjie2
+
+** Design **
+We opted for an as-simple-as-possible design for this MP, delegating as much of the work as possible to the grep utility that already exists on the system. Our product is divided into two parts: one client, and multiple servers. Each client-server pair is connected via a TCP socket.
+
+Each server worker acts as an interface to grep on the machine, executing a command provided to it by the client, and returns the results of its execution to the client. The security of doing it this way is... dubious... at best, and I imagine that the RCE attack surface here is quite broad. Also note that the communication channel is not encrypted!
+
+The client takes the user's grep command components and dispatches one subcommand to each of the servers it knows of. Upon receipt of the results, the client outputs the aggregated result and provides a count overview of the total number of results returned. Note that the client always injects -Hn as the first arguments (so that they can be overriden if desired) to the dispatched commands, to retain provenance of each matching line. The client will time out in one minute if no result is received, and is tolerant to a remote machine spontaneously dying halfway through communication.
+
+** Unit tests **
+During development, we first tested the server independently to ensure that it indeed behaved as a network interface to grep, mostly using nc and some test data sourced from ps -e. We then tested the client against the known-working server on the same small test data.
+Once functionality was established, we wrote a short script to perform additional unit tests by programmatically generating known files, covering more cases and options, i.e. counts, matches, no matches, case sensitivity, conflicting options, and regex expressions.
+
+** Performance **
+
+> Average query latency for 4 machines each storing 60 MB log files, 5 trials per data point, with average and standard deviation as error bars, with some light discussion

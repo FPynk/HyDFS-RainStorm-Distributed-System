@@ -1,0 +1,5 @@
+Term: "test" | Options: "-H -n" | Workers: 2 | Responded 0
+Errors:
+ - w2:8080: dial : dial tcp: lookup w2: no such host
+ - w1:8080: dial : dial tcp: lookup w1: no such host
+No Output

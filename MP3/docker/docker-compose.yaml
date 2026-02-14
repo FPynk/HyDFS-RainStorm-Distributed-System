@@ -1,0 +1,20 @@
+services:
+  mp3-node:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        GO_VERSION: ${GO_VERSION:-1.25}
+    image: cs425-mp3:dev
+    tty: true
+    stdin_open: true
+    working_dir: /workspace
+    volumes:
+      - type: bind
+        source: ..
+        target: /workspace
+    ports:
+      - "${MP3_TCP_PORT:-8889}:8889/tcp"
+      - "${MP3_UDP_PORT:-8888}:8888/udp"
+    environment:
+      - HYDFS_DEBUG=${HYDFS_DEBUG:-false}

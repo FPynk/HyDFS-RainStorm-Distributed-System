@@ -1,0 +1,157 @@
+=== RUN   TestLocalPutAppendGet_Leader
+[info] [fileops] leader initialised with rootDir=/tmp/fileops-leader-683326720
+    fileops_test.go:84: === TestLocalPutAppendGet_Leader ===
+    fileops_test.go:86: sending HdfsPut foo.txt -> "hello"
+    fileops_test.go:90: sending HdfsAppend foo.txt -> " world"
+[info] [fileops] entering main loop (self_vmID=1, leaderVMID=1)
+    fileops_test.go:99: received data from HdfsGet: "hello world"
+--- PASS: TestLocalPutAppendGet_Leader (0.00s)
+=== RUN   TestLeaderHandlesPutAppendMessages
+[info] [fileops] leader initialised with rootDir=/tmp/fileops-leader-3414912927
+    fileops_test.go:107: === TestLeaderHandlesPutAppendMessages ===
+    fileops_test.go:114: sending inbound PUT: recipient=F opcode=M components=["bar.txt", "AAA"] udp=<nil> tcp=<nil>
+[info] [fileops] entering main loop (self_vmID=1, leaderVMID=1)
+[info] [fileops] PUT bar.txt (len=3)
+    fileops_test.go:123: sending inbound APPEND: recipient=F opcode=A components=["bar.txt", "BBB"] udp=<nil> tcp=<nil>
+    fileops_test.go:126: file bar.txt now contains "AAABBB"
+--- PASS: TestLeaderHandlesPutAppendMessages (0.03s)
+=== RUN   TestLeaderHandlesGetRequestProducesResponse
+[info] [fileops] leader initialised with rootDir=/tmp/fileops-leader-853526584
+    fileops_test.go:131: === TestLeaderHandlesGetRequestProducesResponse ===
+    fileops_test.go:136: seeded local file baz.txt with "XYZ"
+    fileops_test.go:145: sending inbound GET request: recipient=F opcode=R components=["2-worker", "baz.txt"] udp=<nil> tcp=127.0.0.1:9999
+[info] [fileops] entering main loop (self_vmID=1, leaderVMID=1)
+    fileops_test.go:149: leader emitted response: recipient=F opcode=r components=["baz.txt", "XYZ"] udp=<nil> tcp=127.0.0.1:9999
+--- PASS: TestLeaderHandlesGetRequestProducesResponse (0.00s)
+=== RUN   TestRemotePutEnqueuesCorrectMessage_Worker
+[info] [fileops] worker initialised (uses leader vmID=1 for HyDFS)
+    fileops_test.go:163: === TestRemotePutEnqueuesCorrectMessage_Worker ===
+    fileops_test.go:165: calling worker HdfsPut foo.txt -> "DATA"
+    fileops_test.go:172: worker enqueued: recipient=F opcode=M components=["foo.txt", "DATA"] udp=127.0.0.1:9000 tcp=<nil>
+--- PASS: TestRemotePutEnqueuesCorrectMessage_Worker (0.00s)
+=== RUN   TestRemoteAppendEnqueuesCorrectMessage_Worker
+[info] [fileops] worker initialised (uses leader vmID=1 for HyDFS)
+    fileops_test.go:198: === TestRemoteAppendEnqueuesCorrectMessage_Worker ===
+    fileops_test.go:200: calling worker HdfsAppend foo.txt -> "TAIL"
+[info] [fileops] entering main loop (self_vmID=2, leaderVMID=1)
+[info] [fileops] entering main loop (self_vmID=2, leaderVMID=1)
+    fileops_test.go:207: worker enqueued: recipient=F opcode=A components=["foo.txt", "TAIL"] udp=127.0.0.1:9000 tcp=<nil>
+--- PASS: TestRemoteAppendEnqueuesCorrectMessage_Worker (0.00s)
+=== RUN   TestRemoteGetRoundTrip_Worker
+[info] [fileops] worker initialised (uses leader vmID=1 for HyDFS)
+    fileops_test.go:233: === TestRemoteGetRoundTrip_Worker ===
+    fileops_test.go:242: goroutine: issuing HdfsGet("get_me.txt")
+[info] [fileops] entering main loop (self_vmID=2, leaderVMID=1)
+    fileops_test.go:254: worker enqueued GET request: recipient=F opcode=R components=["2-worker", "get_me.txt"] udp=<nil> tcp=127.0.0.1:9001
+    fileops_test.go:276: simulating leader response: recipient=F opcode=r components=["get_me.txt", "CONTENTS"] udp=<nil> tcp=<nil>
+    fileops_test.go:281: HdfsGet returned data="CONTENTS" err=<nil>
+--- PASS: TestRemoteGetRoundTrip_Worker (0.00s)
+=== RUN   TestMotherAndTaskProcess_FilterIntegration
+    mother_taskprocess_integration_test.go:102: started filter task 1 with binary /tmp/taskprocess-bin-4113399829/taskprocess
+    mother_taskprocess_integration_test.go:122: sent tuple id=tid-1 line="this has FOO inside"
+    mother_taskprocess_integration_test.go:122: sent tuple id=tid-2 line="no match here"
+    mother_taskprocess_integration_test.go:122: sent tuple id=tid-3 line="FOO at start"
+    mother_taskprocess_integration_test.go:135: received update: taskID=1 vm=2 pid=5811 exe=/tmp/taskprocess-bin-4113399829/taskprocess log=/tmp/mother-int-logs-3131557822/task_1.log
+    mother_taskprocess_integration_test.go:154: received output "this has FOO inside"
+    mother_taskprocess_integration_test.go:154: received output "FOO at start"
+    mother_taskprocess_integration_test.go:175: sending duplicate tuple tid-1 to verify suppression
+    mother_taskprocess_integration_test.go:189: killed task 1
+[warn] [mother] stdout read error for task 1: read |0: file already closed
+--- PASS: TestMotherAndTaskProcess_FilterIntegration (1.24s)
+=== RUN   TestMotherAndTaskProcess_TransformIntegration
+    mother_taskprocess_integration_test.go:211: started transform task 2 with binary /tmp/taskprocess-bin-3163233996/taskprocess
+    mother_taskprocess_integration_test.go:221: sent tuple tid-x line A,B,C
+    mother_taskprocess_integration_test.go:226: received update: taskID=2 vm=2 pid=5882 exe=/tmp/taskprocess-bin-3163233996/taskprocess log=/tmp/mother-int-logs-4142218212/task_2.log
+    mother_taskprocess_integration_test.go:249: received transformed output "A,C"
+    mother_taskprocess_integration_test.go:256: killed task 2
+[warn] [mother] stdout read error for task 2: read |0: file already closed
+--- PASS: TestMotherAndTaskProcess_TransformIntegration (0.77s)
+=== RUN   TestMotherAndTaskProcess_AggregateIntegration
+    mother_taskprocess_integration_test.go:278: started aggregate task 3 with binary /tmp/taskprocess-bin-3619473503/taskprocess
+    mother_taskprocess_integration_test.go:294: sent tuple tid-0 line="x,KEY,one"
+    mother_taskprocess_integration_test.go:294: sent tuple tid-1 line="y,KEY,two"
+    mother_taskprocess_integration_test.go:294: sent tuple tid-2 line="z,KEY,three"
+    mother_taskprocess_integration_test.go:303: received update: taskID=3 vm=2 pid=5950 exe=/tmp/taskprocess-bin-3619473503/taskprocess log=/tmp/mother-int-logs-3857870696/task_3.log
+    mother_taskprocess_integration_test.go:319: received aggregate output "KEY,1"
+    mother_taskprocess_integration_test.go:319: received aggregate output "KEY,2"
+    mother_taskprocess_integration_test.go:319: received aggregate output "KEY,3"
+    mother_taskprocess_integration_test.go:332: killed task 3
+[warn] [mother] stdout read error for task 3: read |0: file already closed
+--- PASS: TestMotherAndTaskProcess_AggregateIntegration (0.79s)
+=== RUN   TestMotherAndTaskProcess_KillStopsOutput
+    mother_taskprocess_integration_test.go:353: started filter task 4 with binary /tmp/taskprocess-bin-613660678/taskprocess
+    mother_taskprocess_integration_test.go:362: sent tuple tid-1 line has X
+    mother_taskprocess_integration_test.go:368: received update: taskID=4 vm=2 pid=6061 exe=/tmp/taskprocess-bin-613660678/taskprocess log=/tmp/mother-int-logs-200289396/task_4.log
+    mother_taskprocess_integration_test.go:378: received first output
+    mother_taskprocess_integration_test.go:389: killed task 4
+[warn] [mother] stdout read error for task 4: read |0: file already closed
+[warn] [mother] tuple for unknown task 4
+    mother_taskprocess_integration_test.go:399: sent tuple tid-2 after kill; expect no output
+    mother_taskprocess_integration_test.go:404: received D after kill (expected): {udp_addr:<nil> tcp_addr:<nil> recipient:76 opcode:68 components:[[52] [107 105 108 108 101 100]]}
+--- PASS: TestMotherAndTaskProcess_KillStopsOutput (0.85s)
+=== RUN   TestMotherAndTaskProcess_UnexpectedExitSendsD
+    mother_taskprocess_integration_test.go:445: spawned short-lived task 9 with pid=6215
+    mother_taskprocess_integration_test.go:455: received update for task 9: taskID=9 vm=2 pid=6215 exe=/bin/sh log=/tmp/mother-int-logs-848594654/task_9.log
+    mother_taskprocess_integration_test.go:469: outbox received D message for task 9: taskID=9 err=
+    mother_taskprocess_integration_test.go:483: killed task 9 after unexpected exit handling
+[warn] [mother] stdout read error for task 9: read |0: file already closed
+--- PASS: TestMotherAndTaskProcess_UnexpectedExitSendsD (0.00s)
+=== RUN   TestMotherInit
+--- PASS: TestMotherInit (0.00s)
+=== RUN   TestMotherHandleNewTask
+    mother_test.go:55: creating task 1 with /bin/cat
+    mother_test.go:76: killed task 1 after creation test
+[warn] [mother] stdout read error for task 1: read |0: file already closed
+--- PASS: TestMotherHandleNewTask (0.00s)
+=== RUN   TestMotherHandleTaskTuple_Dedup
+    mother_test.go:135: sent first tuple tid-123 payload PAYLOAD
+    mother_test.go:149: sent duplicate tuple tid-123 payload PAYLOAD
+--- PASS: TestMotherHandleTaskTuple_Dedup (0.01s)
+=== RUN   TestMotherForwardResult
+    mother_test.go:179: forwarded OUTLINE for task 1
+--- PASS: TestMotherForwardResult (0.00s)
+=== RUN   TestMotherHandleKillTask
+    mother_test.go:221: sent kill for task 42
+--- PASS: TestMotherHandleKillTask (0.00s)
+=== RUN   TestMotherNotifyLeaderOnUnexpectedExit
+    mother_test.go:270: update: taskID=7 vm=2 pid=6235 exe=/bin/sh log=
+    mother_test.go:285: death: taskID=7 err=
+--- PASS: TestMotherNotifyLeaderOnUnexpectedExit (0.00s)
+=== RUN   TestMotherSendTaskUpdate
+    mother_test.go:311: created task 11 with /bin/cat
+    mother_test.go:336: received update: {udp_addr:<nil> tcp_addr:<nil> recipient:76 opcode:117 components:[[49 49] [53] [54 50 52 49] [47 98 105 110 47 99 97 116] [47 116 109 112 47 109 111 116 104 101 114 45 108 111 103 115 45 49 52 49 53 53 51 56 48 50 47 116 97 115 107 95 49 49 46 108 111 103]]}
+[warn] [mother] stdout read error for task 11: read |0: file already closed
+--- PASS: TestMotherSendTaskUpdate (0.00s)
+=== RUN   TestMotherLoopDispatch
+    mother_test.go:360: sent T message to create task 1
+    mother_test.go:382: task 1 created via loop
+    mother_test.go:385: sent K message to kill task 1
+[warn] [mother] stdout read error for task 1: read |0: file already closed
+    mother_test.go:396: task 1 removed via kill
+--- PASS: TestMotherLoopDispatch (0.02s)
+=== RUN   TestMotherHappyPathEcho
+    mother_test.go:412: started task 1 with /bin/cat
+    mother_test.go:418: sent tuple tid-1 payload "LINE1"
+    mother_test.go:418: sent tuple tid-2 payload "LINE2"
+    mother_test.go:418: sent tuple tid-3 payload "LINE3"
+    mother_test.go:426: received update message: taskID=1 vm=5 pid=6273 exe=/bin/cat log=/tmp/mother-logs-152364947/task_1.log
+    mother_test.go:440: received echo payload "LINE1"
+    mother_test.go:440: received echo payload "LINE2"
+    mother_test.go:440: received echo payload "LINE3"
+    mother_test.go:451: all expected echoes received: map[LINE1:true LINE2:true LINE3:true]
+    mother_test.go:461: seen map contains all tuple IDs: map[string]struct {}{"tid-1":struct {}{}, "tid-2":struct {}{}, "tid-3":struct {}{}}
+[warn] [mother] stdout read error for task 1: read |0: file already closed
+    mother_test.go:465: killed task 1
+--- PASS: TestMotherHappyPathEcho (0.00s)
+=== RUN   TestMotherKillPreventsFurtherOutput
+    mother_test.go:480: started task 1 with /bin/cat
+    mother_test.go:484: sent first tuple tid-1 payload FIRST
+    mother_test.go:487: received echo for FIRST
+[warn] [mother] stdout read error for task 1: read |0: file already closed
+    mother_test.go:494: killed task 1
+[warn] [mother] tuple for unknown task 1
+    mother_test.go:499: sent second tuple tid-2 payload SECOND after kill
+    mother_test.go:514: received D after kill (expected): taskID=1 err=killed
+--- PASS: TestMotherKillPreventsFurtherOutput (0.05s)
+PASS
+ok  	node/main	3.789s

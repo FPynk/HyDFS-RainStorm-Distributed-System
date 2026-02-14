@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# Integration tests for MP1 (run on VM01). Assumes servers are running on 8802 to 8810:8888. 8801 will fail
+# Assumes:
+#   - client hardcodes workers
+#   - requires -file "unittest%d.log" (client prepends "data/" internally)
+#   - writes full results to ./compiled_logs
+
+set -euo pipefail
+
+# ---- basic config ----
+REPO_DIR="${REPO_DIR:-/opt/gxx/app}"            # project root on each VM
+NETID="${NETID:-hueyjie2}"                        # ssh user
+PREFIX="${PREFIX:-fa25-cs425-88}"               # VM name prefix
+DOMAIN="${DOMAIN:-.cs.illinois.edu}"            # VM domain suffix
+TEST_BRANCH="${TEST_BRANCH:-itest-fixtures}"    # Test Branch 
+# ----------------------
+
+cd "$REPO_DIR"
+
+# -------- Sanity Checks --------
+# Check we are in project root
+if [[ ! -f go.mod ]]; then
+  echo "Not in project root (missing go.mod)"; exit 2
+fi
+# build dgrep if missing
+if [[ ! -x ./dgrep ]]; then
+  echo "[*] Building ./dgrep from ./cmd/logclient ..."
+  go build -o dgrep ./cmd/logclient
+fi
+
+# -------- Helpers for assertions --------
+# Run client with args, then return number of output lines
+run_and_count() {
+  rm -f compiled_logs
+  ./dgrep -file "unittest%d.log" "$@" | tail -n 1 | cut -f2 -d':' | tr -d ' '
+}
+
+run_and_lines() {
+	rm -f compiled_logs
+	./dgrep -file "unittest%d.log" "$@" | wc -l
+}
+
+# -------- Tests --------
+echo "Running Tests"
+pass=0; fail=0
+
+# 1) CORRECT (case-sensitive) -> 50
+c=$(run_and_count -term "CORRECT")
+if [[ "$c" -eq 50 ]]; then
+        echo "OK 1: CORRECT -> $c"
+        pass=$((pass+1))
+else
+        echo "FAIL 1: $c != 50"
+        fail=$((fail+1))
+fi
+
+# 2) correct (case-sensitive) -> 40 (dead vm01)
+c=$(run_and_count -term "correct")
+if [[ "$c" -eq 40 ]]; then
+	echo "OK 2: correct -> $c"
+	pass=$((pass+1))
+else
+	echo "FAIL 2: $c != 40"
+	fail=$((fail+1))
+fi
+
+# 3) -i correct (case-insensitive) -> 90 (100 - 10 for dead vm01)
+c=$(run_and_count -opts "-i" -term "correct")
+if [[ "$c" -eq 90 ]]; then
+	echo "OK 3: -i correct -> $c"
+	pass=$((pass+1))
+else
+	echo "FAIL 3: $c != 90"
+	fail=$((fail+1))
+fi
+
+# 4) WRONG -> 0
+c=$(run_and_count -term "WRONG")
+if [[ "$c" -eq 0 ]]; then
+	echo "OK 4: WRONG -> $c"
+	pass=$((pass+1))
+else
+	echo "FAIL 4: $c != 0"
+	fail=$((fail+1))
+fi
+
+# 5) -c CORRECT -> 9 lines; total = 90
+c=$(run_and_lines -opts "-ci" -term "CORRECT")
+tot=$(run_and_count -opts "-ci" -term "CORRECT")
+if [[ "$c" -eq 11 ]]; then
+	echo "OK 5a: -c CORRECT lines -> $c"
+	pass=$((pass+1))
+else
+	echo "FAIL 5a: lines $c != 11"
+	fail=$((fail+1))
+fi
+if [[ "$tot" -eq 90 ]]; then
+	echo "OK 5b: -c CORRECT total -> $tot"
+	pass=$((pass+1))
+else
+	echo "FAIL 5b: total $tot != 90"
+	fail=$((fail+1))
+fi
+
+# 6) -E '202\d-0\d-\d5' -> 27 (adjust expected if your generator yields 10 matches/file → 30)
+c=$(run_and_count -opts "-P" -term "202\\d-0\\d-\\d5")
+if [[ "$c" -eq 27 ]]; then
+	echo "OK 6: -E date -> $c"
+	pass=$((pass+1))
+else
+	echo "FAIL 6: $c != 27"
+	fail=$((fail+1))
+fi
+
+# 7) -Pc '202\d-0\d-\d5' -> 9 lines; total = 54
+c=$(run_and_lines -opts "-Pc" -term "202\\d-0\\d-\\d5")
+tot=$(run_and_count -opts "-Pc" -term "202\\d-0\\d-\\d5")
+if [[ "$c" -eq 11 ]]; then
+	echo "OK 7a: -Ec date lines -> $c"
+	pass=$((pass+1))
+else
+	echo "FAIL 7a: lines $c != 11"
+	fail=$((fail+1))
+fi
+if [[ "$tot" -eq 27 ]]; then
+	echo "OK 7b: -Ec date total -> $tot"
+	pass=$((pass+1))
+else
+	echo "FAIL 7b: total $tot != 27"
+	fail=$((fail+1))
+fi
+
+echo "== Summary: $pass passed, $fail failed =="
+[[ "$fail" -eq 0 ]]

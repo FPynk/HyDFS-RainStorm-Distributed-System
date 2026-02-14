@@ -1,0 +1,22 @@
+/ App2 for D1
+for p in 2 4 8; do
+  spark-submit --master "$MASTER_URL" ./spark_script/spark_filter_transform.py \
+    --input datasets/dataset1.csv \
+    --pattern 2022 \
+    --parallelism 3 \
+    --output /tmp/spark_app1_out_p${p} \
+    >> ./spark_runs/spark_app2_d1_metrics.log
+done
+
+rows_out: 1007
+duration_sec: 6.071481
+throughput_tuples_per_sec: 165.857398
+overall_duration_sec: 21.695251
+rows_out: 1007
+duration_sec: 4.135889
+throughput_tuples_per_sec: 243.478471
+overall_duration_sec: 20.499261
+rows_out: 1007
+duration_sec: 4.210747
+throughput_tuples_per_sec: 239.149979
+overall_duration_sec: 17.164492

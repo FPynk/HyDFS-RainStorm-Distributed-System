@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+bash ./ITest/grep_itest_1

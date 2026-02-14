@@ -1,0 +1,26 @@
+// app 1 for d2
+for p in 2 4 8; do
+  spark-submit --master "$MASTER_URL" ./spark_script/spark_filter_count.py \
+    --input datasets/dataset2.csv \
+    --pattern A \
+    --column 5 \
+    --parallelism "$p" \
+    --output /tmp/spark_app1_out_p${p} \
+    >> ./spark_runs/spark_app1_d2_metrics.log
+done
+
+rows_out: 232
+duration_sec: 5.819679
+throughput_tuples_per_sec: 39.864742
+overall_duration_sec: 21.362757
+METRICS app=App1 input=datasets/dataset2.csv pattern=A column=5 parallelism=2 rows_out=232 duration_sec=5.819679 throughput=39.864742
+rows_out: 232
+duration_sec: 5.428374
+throughput_tuples_per_sec: 42.738396
+overall_duration_sec: 21.749388
+METRICS app=App1 input=datasets/dataset2.csv pattern=A column=5 parallelism=4 rows_out=232 duration_sec=5.428374 throughput=42.738396
+rows_out: 232
+duration_sec: 6.028105
+throughput_tuples_per_sec: 38.486387
+overall_duration_sec: 23.712457
+METRICS app=App1 input=datasets/dataset2.csv pattern=A column=5 parallelism=8 rows_out=232 duration_sec=6.028105 throughput=38.486387

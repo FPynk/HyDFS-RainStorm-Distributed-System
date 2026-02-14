@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+REPO_DIR="${REPO_DIR:-/opt/gxx/app}" 
+cd "$REPO_DIR"
+
+# -------- Generate testing data --------
+# Even numbered files (2,4 ... 10) have "CORRECT"
+# Odd numbered files (1,3 ... 9) have "correct"
+echo "Generating log files"
+mkdir -p data
+# function to generate test files
+# $1=file_number, $2 $3 $4=word
+gen_file() {
+  f="data/unittest$1.log"; : > "$f"                 # truncate/create file
+  for i in {1..10}; do
+    echo "$2" >> "$f"                               # insert word that we must have
+    r=$((RANDOM%6))                                 # 0 to 5 lines of random nonsense
+    for _ in $(seq 1 $r); do 
+        echo $((RANDOM%1000000)) >> "$f";           # put in random numbers for noise lines
+    done
+  done
+
+  for i in {1..7}; do
+    echo "$3" >> "$f"                               
+    r=$((RANDOM%6))                                 
+    for _ in $(seq 1 $r); do 
+        echo $((RANDOM%1000000)) >> "$f";           
+    done
+  done
+
+  for i in {1..3}; do
+    echo "$4" >> "$f"                               
+    r=$((RANDOM%6))                                
+    for _ in $(seq 1 $r); do 
+        echo $((RANDOM%1000000)) >> "$f";           
+    done
+  done
+}
+
+# run function for odd and even files
+for x in 2 4 6 8 10; do gen_file "$x" "CORRECT" "2025-09-14" "2025-09-15"; done
+for x in 1 3 5 7 9;  do gen_file "$x" "correct" "2024-08-14" "2024-08-15";  done

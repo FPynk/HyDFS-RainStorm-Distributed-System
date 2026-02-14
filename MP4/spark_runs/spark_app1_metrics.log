@@ -1,0 +1,17 @@
+rows_out: 74
+duration_sec: 6.511251
+throughput_tuples_per_sec: 11.364944
+overall_duration_sec: 27.362290
+METRICS app=App1 input=datasets/dataset1.csv pattern=A column=5 parallelism=2 rows_out=74 duration_sec=6.511251 throughput=11.364944
+
+rows_out: 74
+duration_sec: 6.222317
+throughput_tuples_per_sec: 11.892677
+overall_duration_sec: 23.944754
+METRICS app=App1 input=datasets/dataset1.csv pattern=A column=5 parallelism=4 rows_out=74 duration_sec=6.222317 throughput=11.892677
+
+rows_out: 74
+duration_sec: 4.371901
+throughput_tuples_per_sec: 16.926276
+overall_duration_sec: 23.539705
+METRICS app=App1 input=datasets/dataset1.csv pattern=A column=5 parallelism=8 rows_out=74 duration_sec=4.371901 throughput=16.926276

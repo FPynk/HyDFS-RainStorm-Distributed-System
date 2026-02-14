@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# starts a client and forwards all arguments
+go run cmd/logclient/logclient.go "$@"
